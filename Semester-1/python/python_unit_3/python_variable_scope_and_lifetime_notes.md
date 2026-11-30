@@ -186,6 +186,99 @@ Outside function: 100
 
 ---
 
+## 4.1. Reading a Global Variable vs Creating a Local Variable
+
+A function can read a global variable without using the `global` keyword. However, assigning a value to a variable inside a function changes how Python treats that variable.
+
+### Example 1: Reading a Global Variable
+
+```python
+x = 10
+
+def demo():
+    print(x)
+
+demo()
+```
+
+**Output**
+
+```text
+10
+```
+
+**Explanation:**
+
+- `x = 10` creates a global variable.
+- Inside `demo()`, we only read `x`.
+- We do not assign a new value to `x` inside the function.
+- Python therefore searches the global scope and finds `x = 10`.
+
+### Example 2: Using a Different Local Variable Name
+
+```python
+x = 10
+
+def demo():
+    print(x)
+    local_x = 20
+
+demo()
+```
+
+**Output**
+
+```text
+10
+```
+
+**Explanation:**
+
+- `x` is a global variable.
+- `print(x)` reads the global variable.
+- `local_x = 20` creates a separate local variable.
+- Because the names are different, there is no conflict.
+
+### Example 3: Assigning to the Same Variable Name
+
+```python
+x = 10
+
+def demo():
+    print(x)
+    x = 20
+
+demo()
+```
+
+**Output**
+
+```text
+UnboundLocalError: cannot access local variable 'x'
+where it is not associated with a value
+```
+
+### Why Does This Error Occur?
+
+When Python prepares a function for execution, it identifies names that are assigned inside that function. Unless a name is declared `global` or `nonlocal`, Python treats it as local throughout that function.
+
+In this example:
+
+```python
+def demo():
+    print(x)
+    x = 20
+```
+
+- Because `x = 20` appears inside the function, Python treats `x` as a local variable throughout `demo()`.
+- `print(x)` tries to read that local variable.
+- But the local variable has not received a value yet.
+- Therefore, Python raises `UnboundLocalError`.
+
+**Remember:** If a variable is assigned anywhere inside a function, Python normally treats it as local throughout that function, unless it is declared using `global` or `nonlocal`. The assignment does not need to appear before the read for Python to classify the name as local.
+
+---
+
 ## 5. Modifying a Global Variable Inside a Function
 
 There is an important difference between **reading** a global variable and **changing** it.
@@ -320,6 +413,53 @@ Each function call gets its own local variables.
 
 ---
 
+## 7.1. What Happens When a Function Is Called Multiple Times?
+
+Every time a function is called, its local variables are created for that function call. When the function finishes, those local variables are no longer available outside that call.
+
+If the same function is called again, its local variables are created again with fresh initial values.
+
+### Example
+
+```python
+def show_number():
+    number = 5
+    number = number + 1
+    print(number)
+
+show_number()
+show_number()
+```
+
+**Output**
+
+```text
+6
+6
+```
+
+### Step-by-Step Explanation
+
+**First function call:**
+
+1. `show_number()` starts executing.
+2. `number = 5` creates a local variable.
+3. `number = number + 1` changes its value to `6`.
+4. `print(number)` displays `6`.
+5. The function finishes.
+
+**Second function call:**
+
+1. `show_number()` starts executing again.
+2. A fresh local variable `number` is created.
+3. Its initial value is again `5`.
+4. It becomes `6`.
+5. The function prints `6`.
+
+**Important:** A local variable's value does not automatically carry over from one function call to another. Each function call gets its own local variables.
+
+---
+
 ## 8. Lifetime of a Global Variable
 
 A global variable is created when the program reaches its definition.
@@ -379,6 +519,373 @@ These two terms are related, but they do not mean the same thing.
 
 - **Scope = Where**
 - **Lifetime = How long**
+
+---
+
+## 10.1. Scope of Variables in if, for and while Blocks
+
+Python has different code blocks, such as `if` statements, `for` loops, `while` loops, and functions.
+
+An important difference is that `if`, `for`, and `while` blocks do not create their own separate scope. They use the scope in which they are written.
+
+Functions, however, create their own local scope.
+
+### Example 1: Variable Inside a for Loop
+
+```python
+for number in range(3):
+    pass
+
+print(number)
+```
+
+**Output**
+
+```text
+2
+```
+
+**Why does it print 2?**
+
+`range(3)` produces the values `0`, `1`, and `2`. The loop assigns these values to `number`, one by one.
+
+| Iteration | Value assigned to `number` |
+|---|---:|
+| First | 0 |
+| Second | 1 |
+| Third | 2 |
+
+After the loop finishes, `number` still contains its last assigned value, `2`. Because a `for` loop does not create a separate scope, the variable can be accessed after the loop.
+
+### Example 2: What If the Variable Already Exists?
+
+```python
+number = 100
+
+for number in range(3):
+    pass
+
+print(number)
+```
+
+**Output**
+
+```text
+2
+```
+
+**Explanation:**
+
+- Initially, `number` contains `100`.
+- The loop uses the same variable name.
+- During the loop, its value changes to `0`, then `1`, and finally `2`.
+- The previous value `100` is overwritten.
+
+### Example 3: What Happens If the Loop Does Not Execute?
+
+```python
+for number in range(0):
+    pass
+
+print(number)
+```
+
+**Output**
+
+```text
+NameError: name 'number' is not defined
+```
+
+**Why does this error occur?**
+
+- `range(0)` produces no values.
+- The loop body never executes.
+- Python never assigns a value to `number`.
+- When `print(number)` runs, Python cannot find that name.
+
+**Important:** A loop variable receives a value only when an iteration takes place. If the variable already had a value before the loop, that previous value would remain unchanged when the loop runs zero times.
+
+### Example 4: Variable Inside a while Loop
+
+```python
+count = 0
+
+while count < 3:
+    last_value = count
+    count += 1
+
+print(last_value)
+```
+
+**Output**
+
+```text
+2
+```
+
+**Step-by-Step Explanation**
+
+| Iteration | Value of `count` at the start | Value assigned to `last_value` |
+|---|---:|---:|
+| First | 0 | 0 |
+| Second | 1 | 1 |
+| Third | 2 | 2 |
+
+After the third iteration, `count` becomes `3`. The condition `count < 3` is now false, so the loop stops. `last_value` still contains `2`.
+
+### Example 5: Difference Between Loop Scope and Function Scope
+
+```python
+def demo():
+    for number in range(3):
+        pass
+
+    print(number)
+
+demo()
+```
+
+**Output**
+
+```text
+2
+```
+
+Here, `number` is accessible after the loop because the loop does not create a separate scope. It belongs to the function's local scope.
+
+Now consider:
+
+```python
+def demo():
+    for number in range(3):
+        pass
+
+demo()
+
+print(number)
+```
+
+**Output**
+
+```text
+NameError: name 'number' is not defined
+```
+
+**Why?**
+
+- The loop does not create a separate scope.
+- The function creates its own local scope.
+- Therefore, `number` belongs to `demo()`'s local scope.
+- It cannot normally be accessed outside the function.
+
+### Quick Comparison
+
+| Code block | Creates a separate scope? |
+|---|---|
+| `if` statement | No |
+| `for` loop | No |
+| `while` loop | No |
+| Function (`def`) | Yes |
+| Class (`class`) | Yes |
+
+**Golden Rule:** `if`, `for`, and `while` do not create their own scope. They use the scope in which they are written.
+
+---
+
+## 10.2. LEGB Rule in Python
+
+Python needs a rule to decide where to search when it encounters a variable name. For this, Python follows the **LEGB Rule**.
+
+LEGB stands for:
+
+1. **L – Local**
+2. **E – Enclosing**
+3. **G – Global**
+4. **B – Built-in**
+
+Python searches for a name in this order.
+
+### 1. Local (L)
+
+Local means the current function's local scope.
+
+```python
+x = 100
+
+def demo():
+    x = 20
+    print(x)
+
+demo()
+```
+
+**Output**
+
+```text
+20
+```
+
+Python finds `x` in the local scope first, so it uses `20`.
+
+### 2. Enclosing (E)
+
+Enclosing means the scope of an outer function when another function is defined inside it. We will understand this in the Nested Scope section.
+
+### 3. Global (G)
+
+Global means the module-level scope, where variables are defined outside functions.
+
+```python
+x = 100
+
+def demo():
+    print(x)
+
+demo()
+```
+
+**Output**
+
+```text
+100
+```
+
+Python does not find `x` locally, so it searches the global scope.
+
+### 4. Built-in (B)
+
+Built-in means names already provided by Python.
+
+Examples include:
+
+- `print()`
+- `len()`
+- `range()`
+- `type()`
+- `input()`
+
+```python
+word = "Python"
+print(len(word))
+```
+
+**Output**
+
+```text
+6
+```
+
+Python finds `len()` in the built-in scope.
+
+**Important Note:** LEGB describes how Python searches for names. Assignment inside a function has an additional rule: a name assigned in that function is normally treated as local unless declared `global` or `nonlocal`.
+
+---
+
+## 10.3. Nested Scope in Python
+
+A function defined inside another function is called a **nested function**.
+
+The inner function can access variables from its outer function. The outer function's scope is called the **enclosing scope** for the inner function.
+
+### Example
+
+```python
+def outer():
+    x = 4
+
+    def inner():
+        print(x)
+
+    inner()
+
+outer()
+```
+
+**Output**
+
+```text
+4
+```
+
+### Step-by-Step Explanation
+
+**Step 1: The outer function starts**
+
+```python
+def outer():
+    x = 4
+```
+
+When `outer()` runs, it creates a local variable `x` with value `4`.
+
+**Step 2: The inner function is defined**
+
+```python
+def inner():
+    print(x)
+```
+
+The inner function is defined inside `outer()`. Notice that `x` is not created inside `inner()`.
+
+**Step 3: The inner function is called**
+
+```python
+inner()
+```
+
+When Python executes `print(x)`, it searches for `x`:
+
+1. Local scope of `inner()` – Not found.
+2. Enclosing scope of `outer()` – Found!
+3. Python uses the value `4`.
+
+**Step 4: The outer function finishes**
+
+The call to `outer()` completes after `inner()` has executed.
+
+### Visual Understanding
+
+```text
+outer() function
+|
+|-- x = 4
+|
+|-- inner() function
+    |
+    |-- print(x)
+        |
+        |-- x is not found in inner()
+        |-- Python searches enclosing scope
+        |-- Finds x = 4 in outer()
+```
+
+### Important Point: Reading vs Updating an Enclosing Variable
+
+An inner function can read a variable from its enclosing function without using `nonlocal`.
+
+However, if the inner function wants to assign a new value to that enclosing variable, it generally needs the `nonlocal` keyword.
+
+```python
+def outer():
+    x = 4
+
+    def inner():
+        nonlocal x
+        x = 10
+
+    inner()
+    print(x)
+
+outer()
+```
+
+**Output**
+
+```text
+10
+```
+
+Here, `nonlocal x` tells Python to use the variable from the nearest enclosing function scope instead of creating a new local variable.
 
 ---
 
@@ -453,6 +960,13 @@ print(total)
 - To assign a new value to a global variable inside a function, use the `global` keyword.
 - A local variable's lifetime is associated with its function call.
 - A global variable generally remains available until the program finishes.
+- Calling a function again creates fresh local variables for that call.
+- Assigning to a name anywhere inside a function normally makes it local throughout that function, unless declared `global` or `nonlocal`.
+- `if`, `for`, and `while` do not create a separate scope; they use the surrounding scope.
+- A loop variable is assigned only when an iteration occurs. If the loop runs zero times, a new loop variable is not created.
+- Python searches for names using the LEGB order: Local, Enclosing, Global, Built-in.
+- An inner function can read variables from its enclosing function.
+- Use `nonlocal` when assigning to a variable in the nearest enclosing function scope.
 - Scope means where a variable can be accessed.
 - Lifetime means how long a variable exists.
 
@@ -578,6 +1092,124 @@ print(price)
 ```
 
 *Hint: The function should update the global variable, not create a local one.*
+
+### C. Predict the Output – Scope and Lifetime
+
+**Q6.**
+
+```python
+def show_number():
+    number = 5
+    number = number + 1
+    print(number)
+
+show_number()
+show_number()
+```
+
+**Q7.**
+
+```python
+x = 10
+
+def demo():
+    print(x)
+    x = 20
+
+demo()
+```
+
+*Hint: Think about how Python treats a variable assigned inside a function.*
+
+**Q8.**
+
+```python
+x = 10
+
+def demo():
+    print(x)
+    local_x = 20
+
+demo()
+```
+
+**Q9.**
+
+```python
+for number in range(3):
+    pass
+
+print(number)
+```
+
+**Q10.**
+
+```python
+number = 100
+
+for number in range(3):
+    pass
+
+print(number)
+```
+
+**Q11.**
+
+```python
+for number in range(0):
+    pass
+
+print(number)
+```
+
+**Q12.**
+
+```python
+count = 0
+
+while count < 3:
+    last_value = count
+    count += 1
+
+print(last_value)
+```
+
+**Q13.**
+
+```python
+def outer():
+    x = 4
+
+    def inner():
+        print(x)
+
+    inner()
+
+outer()
+```
+
+**Q14.**
+
+```python
+x = 100
+
+def outer():
+    x = 50
+
+    def inner():
+        x = 20
+        print(x)
+
+    inner()
+    print(x)
+
+outer()
+print(x)
+```
+
+### D. Short Answer Questions
+
+---
 
 ### C. Short Answer Questions
 
