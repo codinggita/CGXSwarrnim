@@ -1,369 +1,287 @@
-# Python Practice: `lambda`, `sorted()`, `map()`, `filter()` and `join()`
+# Python Practice: Lambda Functions, `map()`, `filter()`, `sorted()` and `join()`
 
 **Level:** Beginner\
-**Total Questions:** 15
+**Total Questions:** 20
 
 ## Instructions
 
--   Read each question carefully.
--   Try to solve each question using the concepts mentioned in the
-    question.
--   Use a normal function first wherever you feel more comfortable, then
-    try converting it into a `lambda` expression.
--   For `map()` and `filter()`, remember that they return iterators.
-    Convert them into a list when you need to display the resulting
-    list, or use `"".join()` when the result contains strings.
--   Do not modify the original data unless the question asks you to do
-    so.
+-   Solve each question using the concepts requested.
+-   Use a `lambda` function wherever specified.
 
-------------------------------------------------------------------------
+# Section A: Lambda Functions
 
-## Section A: Lambda Functions
-
-### Q1. Greeting Message
+## Q1. Greeting Message
 
 Create a lambda function named `greet` that takes no arguments and
-returns the message `"Welcome to Python"`.
-
-**Test case:**
-
-``` python
-print(greet())
-```
+returns `"Welcome to Python"`.
 
 **Expected output:**
 
-``` text
+```text
 Welcome to Python
 ```
-
-### Q2. Square of a Number
+## Q2. Square of a Number
 
 Create a lambda function named `square` that accepts one number and
 returns its square.
 
-**Test cases:**
-
-``` python
-print(square(5))
-print(square(8))
-print(square(0))
-```
-
 **Expected output:**
 
-``` text
+```text
 25
 64
 0
 ```
-
-### Q3. Find the Smaller Number
+## Q3. Find the Smaller Number
 
 Create a lambda function named `smallest` that accepts two numbers and
-returns the smaller number using a conditional expression.
+returns the smaller number. Use a conditional expression.
 
-**Test cases:**
-
-``` python
-print(smallest(10, 4))
-print(smallest(3, 9))
-print(smallest(7, 7))
-```
+# Section B: Sorting with `sorted()`
 
 **Expected output:**
 
-``` text
+```text
 4
 3
 7
 ```
+## Q4. Sort Numbers in Ascending Order
 
-------------------------------------------------------------------------
-
-## Section B: Sorting with `sorted()`
-
-### Q4. Sort Numbers in Ascending Order
-
-Given the following numbers, use `sorted()` to arrange them in ascending
-order.
+Use `sorted()` to arrange these numbers in ascending order.
 
 ``` python
 numbers = [8, 3, 6, 1, 9, 2]
 ```
 
-**Test case:**
-
-``` python
-print(sorted(numbers))
-```
-
 **Expected output:**
 
-``` text
+```text
 [1, 2, 3, 6, 8, 9]
 ```
+## Q5. Sort Characters of a String
 
-### Q5. Sort Characters of a String
-
-Given a string, use `sorted()` to arrange its characters in alphabetical
+Use `sorted()` to arrange the characters of the string in alphabetical
 order.
 
 ``` python
 word = "banana"
 ```
 
-**Test case:**
-
-``` python
-print(sorted(word))
-```
-
 **Expected output:**
 
-``` text
+```text
 ['a', 'a', 'a', 'b', 'n', 'n']
 ```
+## Q6. Sort Numbers by Their Last Digit
 
-### Q6. Sort Numbers by Their Last Digit
-
-Given the following numbers, sort them according to their last digit in
-ascending order. Use `sorted()` with the `key` parameter.
+Sort the numbers according to their last digit in ascending order. Use
+`sorted()` with `key` and a lambda function.
 
 ``` python
 numbers = [42, 15, 31, 28, 53, 14]
 ```
 
-**Test case:**
-
-``` python
-result = sorted(numbers, key=lambda num: num % 10)
-print(result)
-```
-
 **Expected output:**
 
-``` text
+```text
 [31, 42, 53, 14, 15, 28]
 ```
+## Q7. Sort Words by Their Length
 
-### Q7. Sort Words by Their Length
-
-Given the following words, sort them from shortest to longest using
-`sorted()` and a `lambda` function.
+Sort words from shortest to longest. If two words have the same length,
+preserve their original relative order.
 
 ``` python
 words = ["elephant", "cat", "tiger", "ox", "lion"]
 ```
 
-**Test case:**
-
-``` python
-result = sorted(words, key=lambda word: len(word))
-print(result)
-```
+# Section C: `map()` and `join()`
 
 **Expected output:**
 
-``` text
+```text
 ['ox', 'cat', 'lion', 'tiger', 'elephant']
 ```
+## Q8. Convert a String into Uppercase
 
-------------------------------------------------------------------------
-
-## Section C: `map()` and `join()`
-
-### Q8. Convert a String into Uppercase
-
-Use `map()` and a `lambda` function to convert every character of the
-given string into uppercase. Use `"".join()` to display the final
-string.
+Use `map()` and a lambda function to convert every character to
+uppercase. Use `"".join()` to combine the characters.
 
 ``` python
 word = "hello"
 ```
 
-**Test case:**
-
-``` python
-result = map(lambda ch: ch.upper(), word)
-print("".join(result))
-```
-
 **Expected output:**
 
-``` text
+```text
 HELLO
 ```
+## Q9. Add 10 to Every Number
 
-### Q9. Add 10 to Every Number
-
-Use `map()` and a `lambda` function to add 10 to every number in the
-given data.
+Use `map()` and a lambda function to add 10 to every number.
 
 ``` python
 numbers = [5, 12, 20, 7]
 ```
 
-**Test case:**
-
-``` python
-result = list(map(lambda num: num + 10, numbers))
-print(result)
-```
-
 **Expected output:**
 
-``` text
+```text
 [15, 22, 30, 17]
 ```
-
-### Q10. Convert Numbers into Strings and Join Them
+## Q10. Convert Numbers into Strings and Join Them
 
 Use `map()` to convert every number into a string. Then use `"-".join()`
-to combine all the values into one string.
+to combine the values.
 
 ``` python
 numbers = [10, 20, 30, 40]
 ```
 
-**Test case:**
-
-``` python
-result = map(lambda num: str(num), numbers)
-print("-".join(result))
-```
-
 **Expected output:**
 
-``` text
+```text
 10-20-30-40
 ```
+## Q11. Join Characters with a Separator
 
-### Q11. Join Characters with a Separator
-
-Given a string, use `join()` to place an underscore (`_`) between every
-character.
+Use `join()` to place an underscore (`_`) between every character.
 
 ``` python
 word = "CODE"
 ```
 
-**Test case:**
+**Expected output:**
+
+```text
+C_O_D_E
+```
+## Q12. Convert Every Word into Uppercase
+
+Use `map()` and a lambda function to convert every word into uppercase.
 
 ``` python
-print("_".join(word))
+words = ["apple", "banana", "mango"]
 ```
 
 **Expected output:**
 
-``` text
-C_O_D_E
+```text
+['APPLE', 'BANANA', 'MANGO']
+```
+## Q13. Find the Length of Every Word
+
+Use `map()` and a lambda function to create a list containing the length
+of each word.
+
+``` python
+words = ["cat", "elephant", "dog", "tiger"]
 ```
 
-------------------------------------------------------------------------
+# Section D: `filter()` with `lambda`
 
-## Section D: `filter()` with `lambda`
+**Expected output:**
 
-### Q12. Filter Vowels from a String
+```text
+[3, 8, 3, 5]
+```
+## Q14. Filter Vowels from a String
 
-Use `filter()` and a `lambda` function to extract only the vowels from
-the given string. Use `"".join()` to display the result.
+Use `filter()` and a lambda function to extract only the vowels. Use
+`"".join()` to display the result.
 
 ``` python
 word = "education"
 ```
 
-**Test case:**
-
-``` python
-result = filter(lambda ch: ch in "aeiou", word)
-print("".join(result))
-```
-
 **Expected output:**
 
-``` text
+```text
 euaio
 ```
+## Q15. Filter Even Numbers
 
-### Q13. Filter Even Numbers
-
-Use `filter()` and a `lambda` function to extract only the even numbers.
+Use `filter()` and a lambda function to extract only even numbers.
 
 ``` python
 numbers = [11, 20, 15, 8, 7, 14, 9, 6]
 ```
 
-**Test case:**
-
-``` python
-result = list(filter(lambda num: num % 2 == 0, numbers))
-print(result)
-```
-
 **Expected output:**
 
-``` text
+```text
 [20, 8, 14, 6]
 ```
+## Q16. Filter Words Starting with a Vowel
 
-### Q14. Filter Words Starting with a Vowel
-
-Use `filter()` and a `lambda` function to select only the words that
-start with a vowel.
+Use `filter()` and a lambda function to select words that start with a
+vowel.
 
 ``` python
 words = ["apple", "banana", "orange", "grapes", "umbrella", "kiwi"]
 ```
 
-**Test case:**
+**Expected output:**
+
+```text
+['apple', 'orange', 'umbrella']
+```
+## Q17. Filter Numbers Greater Than 50
+
+Use `filter()` and a lambda function to select numbers greater than 50.
 
 ``` python
-result = list(filter(lambda word: word[0] in "aeiou", words))
-print(result)
+numbers = [12, 75, 50, 91, 34, 60, 49]
 ```
 
 **Expected output:**
 
-``` text
-['apple', 'orange', 'umbrella']
+```text
+[75, 91, 60]
+```
+## Q18. Filter Words with More Than Four Characters
+
+Use `filter()` and a lambda function to select words whose length is
+greater than 4.
+
+``` python
+words = ["pen", "apple", "book", "orange", "sun", "grapes"]
 ```
 
-------------------------------------------------------------------------
+# Section E: Combining `filter()`, `map()` and `join()`
 
-## Section E: Combining `filter()`, `map()` and `join()`
+**Expected output:**
 
-### Q15. Filter and Join Numbers
-
-Given a collection of numbers:
+```text
+['apple', 'orange', 'grapes']
+```
+## Q19. Filter and Join Numbers
 
 1.  Use `filter()` to select numbers greater than 10.
 2.  Use `map()` to convert the selected numbers into strings.
-3.  Use `"".join()` to combine them into a single string, placing a
-    comma between each number.
+3.  Use `",".join()` to combine them.
 
 ``` python
 numbers = [5, 12, 8, 25, 10, 31, 7, 16]
 ```
 
-**Test case:**
-
-``` python
-filtered = filter(lambda num: num > 10, numbers)
-converted = map(lambda num: str(num), filtered)
-print(",".join(converted))
-```
-
 **Expected output:**
 
-``` text
+```text
 12,25,31,16
 ```
+## Q20. Convert Only Even Numbers into Strings
 
-------------------------------------------------------------------------
+1.  Use `filter()` to select even numbers.
+2.  Use `map()` to convert those numbers into strings.
+3.  Use `"-".join()` to combine them.
 
-## Quick Revision
+``` python
+numbers = [3, 8, 11, 14, 5, 20, 7, 22]
+```
+
+# Quick Revision
 
   Function / Method   Purpose
   ------------------- ----------------------------------------------
@@ -376,7 +294,22 @@ print(",".join(converted))
   `str()`             Converts a value into a string
   `len()`             Returns the length of a string or collection
 
-**Important:** `map()` and `filter()` return iterators. Once an iterator
-is fully consumed, it cannot be reused to get the same values again. If
-you need to use the values multiple times, convert the iterator into a
-list first.
+## Important Notes
+
+-   `map()` returns a map iterator; `filter()` returns a filter
+    iterator.
+-   Iterators are consumed as their values are read. Once fully
+    consumed, they cannot provide those same values again.
+-   Use `list()` to collect iterator results into a list.
+-   `join()` combines strings. It cannot directly join integers; convert
+    integers to strings first.
+-   `sorted()` returns a new sorted list and does not change the
+    original collection.
+-   `lambda` is useful for short functions passed to `map()`,
+    `filter()`, or `sorted()`.
+
+**Expected output:**
+
+```text
+8-14-20-22
+```
