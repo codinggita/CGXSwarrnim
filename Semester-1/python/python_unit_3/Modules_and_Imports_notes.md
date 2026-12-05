@@ -1,21 +1,36 @@
-# Python Notes: Modules and Imports
+# 3.9 Modules and Imports
+
+## Learning Objectives
+
+After studying this topic, you will be able to:
+
+-   Explain why modules are useful.
+-   Understand what a Python module is.
+-   Import a complete module and use its functions.
+-   Import specific functions from a module.
+-   Use common Python standard library modules.
+-   Create your own module and use it in another Python file.
+
+------------------------------------------------------------------------
 
 ## 1. What Is a Module?
 
-A **module** is a Python file (`.py`) that contains Python code such as:
+A **module** is a Python file (`.py`) that contains reusable Python
+code.
 
-- Variables
-- Functions
-- Classes
-- Statements
+A module can contain:
 
-We can use the code written in one Python file inside another Python file.
+-   Functions
+-   Variables
+-   Classes
+-   Other Python statements
 
-### Example
+For example, a file named `calculator.py` is a module if it contains
+Python code.
 
-Suppose we have a Python file named `calculator.py`.
+``` python
+# calculator.py
 
-```python
 def add(a, b):
     return a + b
 
@@ -23,46 +38,94 @@ def subtract(a, b):
     return a - b
 ```
 
-This file is a module because it contains Python functions.
+The functions `add()` and `subtract()` are written in the
+`calculator.py` module. We can use them in another Python file by
+importing the module.
 
-### Why Do We Need Modules?
+### Real-life example
 
-Imagine writing a program that contains 100 functions in a single file.
+Think about a school. Different departments handle different
+responsibilities:
 
-It becomes difficult to:
-- Find specific functions.
-- Understand the code.
-- Debug errors.
-- Reuse code in other programs.
-- Maintain the project.
+-   The Accounts Department handles fees.
+-   The Examination Department handles marks and results.
+-   The Library Department handles books.
 
-Modules help us organize our code into smaller, manageable files.
+Similarly, in a large Python project, we can keep related code in
+separate modules instead of putting everything in one file.
 
-### Advantages of Modules
+## 2. Why Do We Need Modules?
 
-1. **Code Reusability:** Write a function once and use it in multiple programs.
-2. **Code Organization:** Divide a large program into smaller files.
-3. **Easy Maintenance:** Changes can be made in separate modules.
-4. **Avoid Code Duplication:** Reuse existing functions instead of writing them again.
-5. **Better Readability:** Smaller files make code easier to understand.
+Imagine writing a program that contains 30 different functions in one
+file. As the program grows, it may become difficult to read, understand,
+debug, and maintain.
 
----
+Modules help us:
 
-## 2. What Is Import?
+1.  **Organize code:** Keep related functions in separate files.
+2.  **Reuse code:** Write a function once and use it in multiple
+    programs.
+3.  **Avoid repetition:** Do not copy the same function into every file.
+4.  **Make maintenance easier:** Find and update code more easily.
+5.  **Improve readability:** Keep each file focused on a particular
+    responsibility.
 
-The `import` keyword allows us to use code from another module.
+### Without modules
+
+``` python
+# Everything is written in one file.
+
+def add(a, b):
+    return a + b
+
+def calculate_percentage(total, maximum):
+    return (total / maximum) * 100
+
+def generate_otp():
+    # OTP generation logic
+    pass
+
+# Main program also starts here.
+```
+
+As a project grows, this file may become very large.
+
+### With modules
+
+``` text
+my_project/
+|
+|-- main.py
+|-- calculator.py
+|-- result.py
+|-- otp.py
+```
+
+Each file handles a different responsibility. The main program imports
+the functions it needs.
+
+------------------------------------------------------------------------
+
+## 3. The import Statement
+
+Python provides the `import` statement to use code from another module.
 
 ### Syntax
 
-```python
+``` python
 import module_name
 ```
 
-### Example: Importing a Module
+After importing a module, use the dot (`.`) operator to access its
+functions or variables.
 
-Python provides a built-in module called `math`.
+### Example: Using the math Module
 
-```python
+Python provides a built-in collection of modules called the **standard
+library**. The `math` module provides mathematical functions and
+constants.
+
+``` python
 import math
 
 print(math.sqrt(25))
@@ -70,580 +133,1148 @@ print(math.factorial(5))
 print(math.pi)
 ```
 
-**Output:**
+**Expected Output:**
 
-```text
+``` text
 5.0
 120
 3.141592653589793
 ```
 
-### Understanding the Code
+**Explanation:**
 
-- `import math` imports the math module.
-- `math.sqrt(25)` calculates the square root of 25.
-- `math.factorial(5)` calculates the factorial of 5.
-- `math.pi` gives the value of pi.
+-   `import math` makes the `math` module available.
+-   `math.sqrt(25)` calls the `sqrt()` function from the `math` module.
+-   `math.factorial(5)` calls the `factorial()` function.
+-   `math.pi` accesses the `pi` constant.
 
-### Why Do We Write `math.sqrt()` Instead of `sqrt()`?
+In `math.sqrt(25)`:
 
-When we import a module using:
+  Part     Meaning
+  -------- -----------------
+  `math`   Module name
+  `.`      Access operator
+  `sqrt`   Function name
+  `(25)`   Argument
 
-```python
-import math
+### Another Example: Random Numbers
+
+The `random` module provides functions for generating pseudo-random
+values.
+
+``` python
+import random
+
+print(random.randint(1000, 9999))
+print(random.uniform(1, 10))
 ```
 
-We access its functions and variables using the module name followed by a dot (`.`).
+**Possible Output:**
 
-```python
-math.sqrt(25)
-math.pi
-math.factorial(5)
+``` text
+4821
+7.438291
 ```
 
-The dot operator helps Python identify which module contains the requested function or variable.
+The output can be different each time the program runs.
 
-### Importing a Module with an Alias
+-   `random.randint(1000, 9999)` generates an integer from 1000 to 9999,
+    including both limits.
+-   `random.uniform(1, 10)` generates a floating-point number between
+    the given limits.
 
-We can give a shorter name to a module using the `as` keyword.
+### Generate a new OTP on every function call
 
-**Syntax:**
+``` python
+import random
 
-```python
-import module_name as alias
+def generate_otp():
+    return random.randint(1000, 9999)
+
+print(generate_otp())
+print(generate_otp())
+print(generate_otp())
 ```
 
-**Example:**
+Each function call generates a new random value. A value can
+occasionally repeat by chance.
 
-```python
-import math as m
+> Note: `random` is suitable for learning and general randomization. For
+> security-sensitive OTP generation, Python provides the `secrets`
+> module.
 
-print(m.sqrt(36))
-print(m.factorial(4))
-```
+------------------------------------------------------------------------
 
-**Output:**
+## 4. Importing Specific Functions
 
-```text
-6.0
-24
-```
-
-Here, `m` is an alias for the `math` module.
-
----
-
-## 3. Importing Specific Functions
-
-Sometimes we do not need the entire module. We only need one or two functions.
-
-Python allows us to import specific functions using the `from` keyword.
+Sometimes we do not need the complete module. We may want to import only
+a particular function.
 
 ### Syntax
 
-```python
+``` python
 from module_name import function_name
 ```
 
 ### Example
 
-```python
+``` python
 from math import sqrt
 
-print(sqrt(49))
-```
-
-**Output:**
-
-```text
-7.0
-```
-
-Notice that we do not need to write `math.sqrt()`.
-
-We can directly call:
-
-```python
-sqrt(49)
-```
-
-### Importing Multiple Functions
-
-We can import multiple functions from the same module.
-
-```python
-from math import sqrt, factorial, pi
-
-print(sqrt(64))
-print(factorial(5))
-print(pi)
-```
-
-**Output:**
-
-```text
-8.0
-120
-3.141592653589793
-```
-
-### Importing All Functions
-
-We can import all public names from a module using `*`.
-
-```python
-from math import *
-
+print(sqrt(36))
 print(sqrt(81))
-print(factorial(4))
-print(pi)
 ```
 
-**Output:**
+**Expected Output:**
 
-```text
+``` text
+6.0
 9.0
-24
-3.141592653589793
 ```
 
-**Important:** Using `from module import *` is generally not recommended in larger projects because it can create naming conflicts and make code harder to understand.
+Notice that we wrote `sqrt()` directly. We did not need to write
+`math.sqrt()` because we imported the function itself.
 
-### Difference Between Import Statements
+### Importing more than one specific function
 
-| Import statement | How to call |
-|---|---|
-| `import math` | `math.sqrt(25)` |
-| `import math as m` | `m.sqrt(25)` |
-| `from math import sqrt` | `sqrt(25)` |
-| `from math import sqrt, pi` | `sqrt(25)`, `pi` |
+``` python
+from math import sqrt, factorial
 
----
+print(sqrt(49))
+print(factorial(4))
+```
 
-## 4. Standard Library Modules
+**Expected Output:**
 
-Python comes with many ready-made modules.
+``` text
+7.0
+24
+```
 
-These modules are called **Standard Library Modules**.
+### Difference between the two approaches
 
-We do not need to install them separately. They are available with Python.
+**Approach 1: Import the complete module**
 
-Let's understand some commonly used modules.
-
-### 4.1 Math Module
-
-The `math` module provides mathematical functions and constants.
-
-```python
+``` python
 import math
 
-print(math.sqrt(100))
+print(math.sqrt(64))
+```
+
+**Approach 2: Import a specific function**
+
+``` python
+from math import sqrt
+
+print(sqrt(64))
+```
+
+Both approaches work. Choose the style that makes the program clear.
+
+### Import using an alias
+
+An alias is another name given to a module or imported function.
+
+``` python
+import math as m
+
+print(m.sqrt(100))
+```
+
+**Expected Output:**
+
+``` text
+10.0
+```
+
+Here, `m` is an alias for `math`.
+
+------------------------------------------------------------------------
+
+## 5. Standard Library Modules
+
+Python provides many useful modules that are available with a standard
+Python installation. This collection is called the **Python Standard
+Library**.
+
+We do not need to write these modules ourselves for ordinary use. We can
+import them when required.
+
+### Common standard library modules
+
+  Module         Purpose
+  -------------- --------------------------------------
+  `math`         Mathematical functions and constants
+  `random`       Random values
+  `datetime`     Working with dates and times
+  `statistics`   Basic statistical calculations
+  `calendar`     Working with calendars
+  `time`         Time-related functions
+
+### Example 1: math
+
+``` python
+import math
+
+print(math.sqrt(144))
 print(math.pow(2, 3))
-print(math.factorial(5))
-print(math.ceil(4.3))
+print(math.ceil(4.2))
 print(math.floor(4.8))
 ```
 
-**Output:**
+**Expected Output:**
 
-```text
-10.0
+``` text
+12.0
 8.0
-120
 5
 4
 ```
 
-Some useful functions:
+-   `sqrt()` returns the square root.
+-   `pow()` returns a power value as a float.
+-   `ceil()` rounds a number upward to the next integer.
+-   `floor()` rounds a number downward to the previous integer.
 
-| Function | Purpose |
-|---|---|
-| `math.sqrt(x)` | Returns square root |
-| `math.pow(x, y)` | Returns x raised to y |
-| `math.factorial(x)` | Returns factorial |
-| `math.ceil(x)` | Rounds up |
-| `math.floor(x)` | Rounds down |
+### Example 2: datetime
 
-### 4.2 Random Module
+``` python
+import datetime
 
-The `random` module helps generate random values.
+current_date = datetime.date.today()
 
-```python
-import random
-
-print(random.randint(1, 10))
+print("Today's Date:", current_date)
 ```
 
 **Possible Output:**
 
-```text
-7
+``` text
+Today's Date: 2026-12-05
 ```
 
-The output can change every time.
+The date depends on the day the program runs.
 
-Some useful functions:
+### Example 3: statistics
 
-| Function | Purpose |
-|---|---|
-| `random.randint(a, b)` | Random integer between a and b, inclusive |
-| `random.random()` | Random float from 0.0 up to but not including 1.0 |
-| `random.choice(sequence)` | Selects a random item from a sequence |
-
-Example:
-
-```python
-import random
-
-number = random.randint(1, 100)
-
-print("Random number:", number)
-```
-
-### 4.3 Statistics Module
-
-The `statistics` module provides mathematical statistical functions.
-
-```python
+``` python
 import statistics
 
-marks = [70, 80, 90, 100]
-
-print(statistics.mean(marks))
-print(statistics.median(marks))
+print(statistics.mean((10, 20, 30, 40)))
+print(statistics.median((10, 20, 30, 40)))
 ```
 
-**Output:**
+**Expected Output:**
 
-```text
-85
-85.0
+``` text
+25
+25.0
 ```
 
-Some useful functions:
+Here, a tuple is used to provide values to the functions.
 
-| Function | Purpose |
-|---|---|
-| `statistics.mean()` | Calculates average |
-| `statistics.median()` | Finds middle value |
-| `statistics.mode()` | Finds most common value |
+------------------------------------------------------------------------
 
-**Note:** This example uses a list only to demonstrate the standard library module.
+## 6. Creating and Using Your Own Module
 
-### 4.4 Datetime Module
+We can create our own module by creating a Python file and writing
+functions inside it.
 
-The `datetime` module helps work with dates and times.
+Let's create a simple **Student Result Management System**.
 
-```python
-import datetime
+### Step 1: Create the project structure
 
-today = datetime.date.today()
+Create a folder named `student_project`.
 
-print(today)
+Inside it, create these two Python files:
+
+``` text
+student_project/
+|
+|-- main.py
+|
+|-- result_utils.py
 ```
 
-**Possible Output:**
+-   `result_utils.py` will contain reusable result-related functions.
+-   `main.py` will contain the main program.
 
-```text
-2026-11-28
+### Step 2: Write functions in result_utils.py
+
+``` python
+# result_utils.py
+
+def calculate_total(m1, m2, m3):
+    return m1 + m2 + m3
+
+
+def calculate_percentage(total):
+    return total / 3
+
+
+def calculate_grade(percentage):
+    if percentage >= 90:
+        return "A+"
+    elif percentage >= 75:
+        return "A"
+    elif percentage >= 60:
+        return "B"
+    elif percentage >= 40:
+        return "C"
+    else:
+        return "Fail"
+
+
+def check_result(m1, m2, m3):
+    if m1 >= 33 and m2 >= 33 and m3 >= 33:
+        return "Pass"
+    else:
+        return "Fail"
 ```
 
-The actual output depends on the current date.
+We have created four functions in `result_utils.py`.
 
-Another example:
+### Step 3: Import and use the module in main.py
 
-```python
-import datetime
+``` python
+# main.py
 
-current_time = datetime.datetime.now()
+import result_utils
 
-print(current_time)
+name = input("Enter student name: ")
+
+m1 = int(input("Enter Python marks: "))
+m2 = int(input("Enter Java marks: "))
+m3 = int(input("Enter C marks: "))
+
+total = result_utils.calculate_total(m1, m2, m3)
+
+percentage = result_utils.calculate_percentage(total)
+
+grade = result_utils.calculate_grade(percentage)
+
+result = result_utils.check_result(m1, m2, m3)
+
+print("\n----- STUDENT RESULT -----")
+
+print("Name:", name)
+print("Total:", total)
+print("Percentage:", percentage)
+print("Grade:", grade)
+print("Result:", result)
 ```
 
-Some useful features:
+### Expected Output
 
-| Function / Attribute | Purpose |
-|---|---|
-| `datetime.date.today()` | Returns today's date |
-| `datetime.datetime.now()` | Returns current date and time |
-| `.year` | Gets the year |
-| `.month` | Gets the month |
-| `.day` | Gets the day |
+``` text
+Enter student name: Rahul
+Enter Python marks: 85
+Enter Java marks: 90
+Enter C marks: 80
 
-### 4.5 Calendar Module
+----- STUDENT RESULT -----
 
-The `calendar` module helps work with calendars.
-
-```python
-import calendar
-
-print(calendar.month(2026, 11))
+Name: Rahul
+Total: 255
+Percentage: 85.0
+Grade: A
+Result: Pass
 ```
 
-This displays the calendar for November 2026.
+### How does this work?
 
----
+When Python executes:
 
-## 5. Creating and Using a Simple Module
+``` python
+import result_utils
+```
 
-We can create our own Python modules.
+It makes the `result_utils` module available to `main.py`.
 
-A normal Python file can become a module simply by saving it with a `.py` extension.
+When we write:
 
-Let's understand with an example.
+``` python
+result_utils.calculate_total(85, 90, 80)
+```
 
-### Step 1: Create a Python File
+Python calls the `calculate_total()` function from `result_utils.py`.
 
-Create a file named:
+The function calculates the total and returns the result to `main.py`.
 
-`my_module.py`
+### Understand the function call
 
-Write the following code:
+``` python
+result_utils.calculate_total(85, 90, 80)
+```
 
-```python
-def greet(name):
-    print("Hello", name)
+  Part                Meaning
+  ------------------- -----------------
+  `result_utils`      Module name
+  `.`                 Access operator
+  `calculate_total`   Function name
+  `(85, 90, 80)`      Arguments
 
+### Important points
+
+-   Both files are kept in the same folder in this example.
+-   Run `main.py` to execute the main program.
+-   The module file is imported automatically when needed.
+-   The module does not need to be run separately.
+
+------------------------------------------------------------------------
+
+## 7. Importing a Module from Another Folder
+
+A module can also be stored inside a different folder.
+
+### Example folder structure
+
+``` text
+my_project/
+|
+|-- main.py
+|
+|-- utils/
+    |
+    |-- __init__.py
+    |-- calculator.py
+    |-- greetings.py
+```
+
+Here, `calculator.py` and `greetings.py` are inside the `utils` folder.
+
+The `__init__.py` file is commonly used to mark a regular Python
+package. It can be empty.
+
+### Step 1: Create calculator.py
+
+``` python
+# utils/calculator.py
 
 def add(a, b):
     return a + b
 
 
-def multiply(a, b):
-    return a * b
-
-
-college = "CodingGita"
+def subtract(a, b):
+    return a - b
 ```
 
-This file is our custom module.
+### Step 2: Create greetings.py
 
-### Step 2: Create Another Python File
+``` python
+# utils/greetings.py
 
-Create another file named:
-
-`main.py`
-
-Write the following code:
-
-```python
-import my_module
-
-my_module.greet("Rahul")
-
-result = my_module.add(10, 20)
-print(result)
-
-print(my_module.multiply(5, 4))
-
-print(my_module.college)
+def say_hello(name):
+    return f"Hello, {name}!"
 ```
 
-### Step 3: Run the Main File
+### Step 3: Import modules in main.py
 
-Both files should be in the same folder.
+``` python
+# main.py
 
-Folder structure:
+from utils import calculator, greetings
 
-```text
-project/
-│
-├── my_module.py
-│
-└── main.py
+print(calculator.add(10, 20))
+print(calculator.subtract(20, 10))
+
+print(greetings.say_hello("Rahul"))
 ```
 
-Run:
+**Expected Output:**
 
-```bash
-python main.py
-```
-
-**Output:**
-
-```text
-Hello Rahul
+``` text
 30
-20
-CodingGita
+10
+Hello, Rahul!
 ```
 
-### Understanding the Execution
+### Importing a specific function from another folder
 
-1. Python starts executing `main.py`.
-2. Python finds `import my_module`.
-3. Python loads and executes `my_module.py`.
-4. The functions and variable become available through `my_module`.
-5. We access them using the dot operator.
-
-### Importing Specific Functions from Our Module
-
-Instead of importing the complete module:
-
-```python
-import my_module
-
-my_module.greet("Rahul")
-```
-
-We can import only the required function:
-
-```python
-from my_module import greet, add
-
-greet("Rahul")
+``` python
+from utils.calculator import add
 
 print(add(10, 20))
 ```
 
-**Output:**
+**Expected Output:**
 
-```text
-Hello Rahul
+``` text
 30
 ```
 
----
+### Remember
 
-## 6. Important Concept: The `__name__` Variable
+  ------------------------------------------------------------------------
+  Import statement                     Meaning
+  ------------------------------------ -----------------------------------
+  `import calculator`                  Import a module
 
-Every Python module has a special built-in variable called `__name__`.
+  `from calculator import add`         Import a specific function
 
-Its value depends on how the Python file is executed.
+  `from utils import calculator`       Import a module from a folder
 
-- When a file runs directly, `__name__` becomes `"__main__"`.
-- When a file is imported into another file, `__name__` becomes the module's name.
+  `from utils.calculator import add`   Import a function from a module
+                                       inside a folder
+  ------------------------------------------------------------------------
 
-### Example
+For beginners, keep the project files in the same project directory and
+run the main file from that project.
 
-Create `my_module.py`:
+------------------------------------------------------------------------
 
-```python
-print("Module name:", __name__)
+# 3.10 Modular Problem Solving
 
-def greet():
-    print("Hello from module")
+## Learning Objectives
+
+After studying this topic, you will be able to:
+
+-   Break a large problem into smaller functions.
+-   Reuse functions instead of repeating code.
+-   Combine multiple functions to solve a problem.
+-   Write clean, readable, and organized programs.
+
+------------------------------------------------------------------------
+
+## 1. What Is Modular Problem Solving?
+
+**Modular problem solving** means dividing a large problem into smaller
+parts and solving each part separately.
+
+Each part performs a particular task. In Python, we commonly create
+functions to handle these tasks.
+
+### Real-life example: Online Shopping
+
+Think about an online shopping application.
+
+It performs several tasks:
+
+1.  Calculate the total price.
+2.  Calculate the discount.
+3.  Calculate the final amount.
+4.  Display the bill.
+
+Instead of writing all the logic together, we can create a separate
+function for each task.
+
+This makes the program easier to understand and maintain.
+
+------------------------------------------------------------------------
+
+## 2. Breaking a Program into Functions
+
+Let's understand this with a simple example.
+
+### Problem: Calculate the final shopping bill
+
+A customer purchases a product.
+
+Requirements:
+
+1.  Take product price.
+2.  Calculate a 10% discount.
+3.  Calculate the final price.
+4.  Display all details.
+
+### Approach 1: Without breaking the problem into functions
+
+``` python
+price = float(input("Enter product price: "))
+
+discount = price * 10 / 100
+
+final_price = price - discount
+
+print("Product Price:", price)
+print("Discount:", discount)
+print("Final Price:", final_price)
 ```
 
-Create `main.py`:
+This program works, but all operations are written together.
 
-```python
-import my_module
+### Approach 2: Breaking the problem into functions
 
-print("Main file name:", __name__)
+``` python
+def calculate_discount(price):
+    return price * 10 / 100
 
-my_module.greet()
+
+def calculate_final_price(price, discount):
+    return price - discount
+
+
+def display_bill(price, discount, final_price):
+    print("Product Price:", price)
+    print("Discount:", discount)
+    print("Final Price:", final_price)
+
+
+price = float(input("Enter product price: "))
+
+discount = calculate_discount(price)
+
+final_price = calculate_final_price(price, discount)
+
+display_bill(price, discount, final_price)
 ```
 
-**Output when running `main.py`:**
+**Expected Output:**
 
-```text
-Module name: my_module
-Main file name: __main__
-Hello from module
+``` text
+Enter product price: 2000
+
+Product Price: 2000.0
+Discount: 200.0
+Final Price: 1800.0
 ```
 
-### Why Do We Use `if __name__ == "__main__"`?
+### Understand the division of work
 
-Sometimes we want certain code to execute only when a file is run directly, not when it is imported.
+  Function                    Responsibility
+  --------------------------- ------------------------
+  `calculate_discount()`      Calculates discount
+  `calculate_final_price()`   Calculates final price
+  `display_bill()`            Displays bill details
 
-Example:
+Each function performs one specific task.
 
-`calculator.py`
+This is called breaking a program into smaller functions.
 
-```python
-def add(a, b):
+------------------------------------------------------------------------
+
+## 3. Reusing Functions
+
+One of the biggest advantages of functions is that we can reuse them
+whenever required.
+
+Suppose we want to calculate the discount for three different products.
+
+Without reusing a function, we may repeat the same calculation:
+
+``` python
+price1 = 1000
+discount1 = price1 * 10 / 100
+
+price2 = 2000
+discount2 = price2 * 10 / 100
+
+price3 = 3000
+discount3 = price3 * 10 / 100
+
+print(discount1)
+print(discount2)
+print(discount3)
+```
+
+The same formula is repeated three times.
+
+### Better approach: Use a reusable function
+
+``` python
+def calculate_discount(price):
+    return price * 10 / 100
+
+
+print(calculate_discount(1000))
+print(calculate_discount(2000))
+print(calculate_discount(3000))
+```
+
+**Expected Output:**
+
+``` text
+100.0
+200.0
+300.0
+```
+
+We wrote the calculation once and reused it three times.
+
+### Benefits of reusing functions
+
+-   Less repeated code.
+-   Easier maintenance.
+-   Better readability.
+-   Fewer chances of making mistakes.
+-   Faster development.
+
+------------------------------------------------------------------------
+
+## 4. Combining Multiple Functions
+
+A program often needs multiple functions to work together.
+
+The output of one function can become the input of another function.
+
+### Example: Calculate Student Result
+
+Requirements:
+
+1.  Calculate total marks.
+2.  Calculate percentage.
+3.  Calculate grade.
+4.  Display the final result.
+
+``` python
+def calculate_total(m1, m2, m3):
+    return m1 + m2 + m3
+
+
+def calculate_percentage(total):
+    return total / 3
+
+
+def calculate_grade(percentage):
+    if percentage >= 90:
+        return "A+"
+    elif percentage >= 75:
+        return "A"
+    elif percentage >= 60:
+        return "B"
+    elif percentage >= 40:
+        return "C"
+    else:
+        return "Fail"
+
+
+def display_result(name, total, percentage, grade):
+    print("\n----- RESULT -----")
+    print("Name:", name)
+    print("Total:", total)
+    print("Percentage:", percentage)
+    print("Grade:", grade)
+
+
+# Main Program
+
+name = input("Enter student name: ")
+
+m1 = int(input("Enter marks of subject 1: "))
+m2 = int(input("Enter marks of subject 2: "))
+m3 = int(input("Enter marks of subject 3: "))
+
+total = calculate_total(m1, m2, m3)
+
+percentage = calculate_percentage(total)
+
+grade = calculate_grade(percentage)
+
+display_result(name, total, percentage, grade)
+```
+
+**Expected Output:**
+
+``` text
+Enter student name: Rahul
+Enter marks of subject 1: 80
+Enter marks of subject 2: 90
+Enter marks of subject 3: 70
+
+----- RESULT -----
+Name: Rahul
+Total: 240
+Percentage: 80.0
+Grade: A
+```
+
+### Understand how functions work together
+
+``` text
+        Student Marks
+              |
+              v
+      calculate_total()
+              |
+              v
+      Total Marks: 240
+              |
+              v
+   calculate_percentage()
+              |
+              v
+      Percentage: 80.0
+              |
+              v
+       calculate_grade()
+              |
+              v
+          Grade: A
+              |
+              v
+       display_result()
+              |
+              v
+        Final Result
+```
+
+### Important concept
+
+Look at this statement:
+
+``` python
+percentage = calculate_percentage(total)
+```
+
+Here, we are passing the returned value of `calculate_total()` through
+the variable `total` to another function.
+
+Similarly:
+
+``` python
+grade = calculate_grade(percentage)
+```
+
+The percentage is passed to the `calculate_grade()` function.
+
+This is how multiple functions can work together to solve a bigger
+problem.
+
+------------------------------------------------------------------------
+
+## 5. Writing Readable Modular Programs
+
+A good program should not only produce the correct output. It should
+also be easy to read and understand.
+
+Follow these practices while writing modular programs.
+
+### Rule 1: Give meaningful function names
+
+**Bad:**
+
+``` python
+def f(a, b):
     return a + b
-
-
-if __name__ == "__main__":
-    print(add(10, 20))
 ```
 
-If we run:
+**Good:**
 
-```bash
-python calculator.py
+``` python
+def calculate_sum(a, b):
+    return a + b
 ```
 
-Output:
+A meaningful name tells us what the function does.
 
-```text
-30
+### Rule 2: Give each function one clear responsibility
+
+**Less organized:**
+
+``` python
+def student_data(name, m1, m2, m3):
+    total = m1 + m2 + m3
+    percentage = total / 3
+
+    print("Name:", name)
+    print("Total:", total)
+    print("Percentage:", percentage)
 ```
 
-But if another file imports this module:
+**Better organized:**
 
-```python
-import calculator
+``` python
+def calculate_total(m1, m2, m3):
+    return m1 + m2 + m3
 
-print(calculator.add(5, 5))
+
+def calculate_percentage(total):
+    return total / 3
+
+
+def display_student(name, total, percentage):
+    print("Name:", name)
+    print("Total:", total)
+    print("Percentage:", percentage)
 ```
 
-Output:
+Now each function has a clear responsibility.
 
-```text
-10
+### Rule 3: Avoid repeating the same code
+
+If the same calculation is required multiple times, create a function
+and reuse it.
+
+### Rule 4: Keep the main program simple
+
+The main program should describe the steps of the problem clearly.
+
+``` python
+price = 2000
+
+discount = calculate_discount(price)
+
+final_price = calculate_final_price(price, discount)
+
+display_bill(price, discount, final_price)
 ```
 
-The `print(add(10, 20))` statement does not execute during import because the condition is false.
+Even without reading the internal logic of every function, we can
+understand what the program is doing.
 
-**Remember:** The `if __name__ == "__main__"` condition is used to control which code runs when a Python file is executed directly.
+### Rule 5: Use comments where necessary
 
----
+Comments should explain important logic, not repeat every line of code.
 
-## 7. Quick Revision
+``` python
+def calculate_discount(price):
+    # Apply a 10% discount.
+    return price * 10 / 100
+```
 
-| Concept | Meaning |
-|---|---|
-| Module | A Python file containing reusable code |
-| `import` | Imports a module |
-| `from` | Imports specific names from a module |
-| `as` | Creates an alias |
-| Standard Library | Modules provided with Python |
-| Custom Module | A module created by the programmer |
-| `__name__` | Special variable containing the module's name |
-| `__main__` | Special value when a file runs directly |
+------------------------------------------------------------------------
 
-### Remember These Syntaxes
+# Difference Between Functions, Modules and Modular Problem Solving
 
-```python
-# Import complete module
+  -----------------------------------------------------------------------
+  Concept                             Meaning
+  ----------------------------------- -----------------------------------
+  Function                            A reusable block of code that
+                                      performs a task
+
+  Module                              A Python file containing reusable
+                                      code
+
+  Import                              A statement used to access code
+                                      from another module
+
+  Modular Problem Solving             Dividing a large problem into
+                                      smaller functions or modules
+  -----------------------------------------------------------------------
+
+### Understand with one example
+
+``` text
+                Project
+                   |
+          -------------------
+          |                 |
+       main.py          calculator.py
+          |                 |
+       Uses functions       |
+          |                 |
+          |            add()
+          |            subtract()
+          |            multiply()
+          |                 |
+          -------------------
+```
+
+-   `add()` is a function.
+-   `calculator.py` is a module.
+-   `import calculator` imports the module.
+-   Dividing a project into smaller responsibilities is modular problem
+    solving.
+
+------------------------------------------------------------------------
+
+# Common Mistakes to Avoid
+
+### Mistake 1: Forgetting the module name
+
+``` python
 import math
 
-# Import with alias
-import math as m
-
-# Import specific function
-from math import sqrt
-
-# Import multiple functions
-from math import sqrt, factorial
-
-# Import all public names
-from math import *
-
-# Import custom module
-import my_module
+print(sqrt(25))  # NameError
 ```
 
----
+**Correct:**
 
-## 8. Practice Questions
+``` python
+import math
 
-1. What is a Python module?
-2. Why do we use modules in Python?
-3. What is the difference between `import math` and `from math import sqrt`?
-4. What is the purpose of the `as` keyword?
-5. Name five standard library modules.
-6. Write a program using the `math` module to calculate the square root of a number.
-7. Write a program that generates a random number between 1 and 100.
-8. Create a custom module named `greetings.py` containing a function that accepts a name and prints a welcome message. Import and use it in another file.
-9. Create a module named `operations.py` containing functions for addition, subtraction, multiplication, and division. Import and use these functions in `main.py`.
-10. Explain the purpose of `if __name__ == "__main__"` with an example.
+print(math.sqrt(25))
+```
 
----
+Or:
 
-**End of Notes**
+``` python
+from math import sqrt
 
-Practice each example by typing and running the code yourself. Understanding how modules connect different Python files is an important step toward building larger applications.
+print(sqrt(25))
+```
+
+### Mistake 2: Incorrect file name
+
+If the file is named `calculator.py`, write:
+
+``` python
+import calculator
+```
+
+Do not write:
+
+``` python
+import calculator.py
+```
+
+### Mistake 3: Using the wrong folder
+
+If the module is inside a folder, use the correct import path.
+
+``` python
+from utils.calculator import add
+```
+
+### Mistake 4: Giving your file the same name as a standard library module
+
+Avoid naming your own files `random.py`, `math.py`, or `statistics.py`.
+Such names can conflict with Python's standard library modules.
+
+------------------------------------------------------------------------
+
+# Quick Revision
+
+1.  A module is a Python file containing reusable code.
+2.  The `import` statement allows us to use another module.
+3.  We can import an entire module or specific functions.
+4.  Python provides many standard library modules, such as `math`,
+    `random`, and `datetime`.
+5.  We can create our own modules by creating `.py` files.
+6.  Functions help us divide large problems into smaller tasks.
+7.  Reusing functions reduces code repetition.
+8.  Multiple functions can work together to solve a bigger problem.
+9.  Readable modular programs are easier to understand, debug, and
+    maintain.
+
+------------------------------------------------------------------------
+
+# Practice Questions
+
+## Part A: Understand Modules and Imports
+
+**Q1.** What is a Python module? Explain with an example.
+
+**Q2.** Why do we use modules in Python? Write any four benefits.
+
+**Q3.** What is the difference between a module and a function?
+
+**Q4.** What is the purpose of the `import` statement?
+
+**Q5.** What is the difference between the following statements?
+
+``` python
+import math
+```
+
+``` python
+from math import sqrt
+```
+
+**Q6.** Identify the output:
+
+``` python
+import math
+
+print(math.sqrt(81))
+print(math.factorial(4))
+```
+
+**Q7.** Identify the output:
+
+``` python
+import random
+
+print(type(random.randint(1, 10)))
+print(type(random.uniform(1, 10)))
+```
+
+**Q8.** Write a program to generate a random 4-digit number using the
+`random` module.
+
+**Q9.** Write a program to display the current date using the `datetime`
+module.
+
+**Q10.** Create a module named `greetings.py` containing a function
+`say_hello()`. Import and use it in `main.py`.
+
+## Part B: Modular Problem Solving
+
+**Q11.** Create a function named `calculate_square(n)` that returns the
+square of a number. Call it for three different numbers.
+
+**Q12.** Create separate functions to calculate the area and perimeter
+of a rectangle.
+
+**Q13.** Create a program that uses separate functions to calculate:
+
+-   Total marks
+-   Percentage
+-   Grade
+
+**Q14.** Create a simple calculator using separate functions for
+addition, subtraction, multiplication, and division.
+
+**Q15.** Create a program for an electricity bill:
+
+-   `calculate_units_charge(units)` -- Calculates the charge at ₹5 per
+    unit.
+-   `calculate_fixed_charge()` -- Returns a fixed charge of ₹100.
+-   `calculate_total_bill(units_charge, fixed_charge)` -- Calculates the
+    final bill.
+-   `display_bill()` -- Displays all bill details.
+
+**Q16.** Create a program for a shopping bill using separate functions:
+
+-   Calculate discount.
+-   Calculate final price.
+-   Display the bill.
+
+**Q17.** Create a module named `number_utils.py` containing:
+
+-   `is_even(n)`
+-   `is_positive(n)`
+-   `find_square(n)`
+-   `find_cube(n)`
+
+Import this module into `main.py` and use all four functions.
+
+**Q18.** Create a folder named `utilities` and create a module named
+`temperature.py` inside it.
+
+Create these functions:
+
+-   `celsius_to_fahrenheit(celsius)`
+-   `fahrenheit_to_celsius(fahrenheit)`
+
+Import these functions into `main.py` and use them.
+
+------------------------------------------------------------------------
+
+# Mini Project: Student Report Card
+
+Create a project using two Python files.
+
+### Project Structure
+
+``` text
+student_report/
+|
+|-- main.py
+|
+|-- student_utils.py
+```
+
+### File 1: student_utils.py
+
+Create the following functions:
+
+1.  `calculate_total(m1, m2, m3)` -- Returns total marks.
+2.  `calculate_percentage(total)` -- Returns percentage.
+3.  `calculate_grade(percentage)` -- Returns grade.
+4.  `check_result(m1, m2, m3)` -- Returns Pass or Fail.
+5.  `display_report(name, total, percentage, grade, result)` -- Displays
+    the report card.
+
+### File 2: main.py
+
+Requirements:
+
+1.  Import the `student_utils` module.
+2.  Take the student's name.
+3.  Take marks of three subjects.
+4.  Use the imported functions to calculate the result.
+5.  Display the complete report card.
+
+**Challenge:** Keep all calculation-related functions inside
+`student_utils.py`. Keep the input and main program flow inside
+`main.py`.
