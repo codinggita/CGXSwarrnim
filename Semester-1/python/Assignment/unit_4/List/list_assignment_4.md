@@ -1,24 +1,37 @@
-# Python List Practice: 20 Beginner-Friendly LeetCode Problems
+# Python List Practice Assignment: 20 Beginner-Friendly Problems
 
-**Goal:** Build strong list/array concepts through small problems.
+**Goal:** Practise Python lists and improve problem-solving skills step by step.
 
-These exercises are based on Easy-level LeetCode problems. In Python,
-LeetCode often uses the word **array** where Python learners commonly
-say **list**. This document focuses on understanding the question,
-input, output, and basic logic---not on LeetCode submission format or
-optimisation.
+## How to approach every question
+
+1. Read the question slowly. Identify what information is given and what result is required.
+2. Understand the examples. Try to calculate the expected output yourself.
+3. First, solve the problem using a **brute force approach**.
+4. Use simple `for` loops or nested loops whenever they help you check the required values.
+5. Dry-run your code with the given examples.
+6. Do not try to find a shorter or faster solution before your first solution works. Thinking about another approach is optional.
+
+## What is a brute force approach?
+
+A **brute force approach** means solving a problem in the most direct and simple way by checking the possible options one by one.
+
+For example, if you need to find two numbers whose sum is `10`, you can:
+- Pick the first number.
+- Compare it with the numbers that come after it.
+- Check whether their sum is `10`.
+- Repeat this process until you find the required pair.
+
+This may not always be the fastest way, but it helps you understand the problem and build your logic.
+
+**Remember:** Your first goal is to understand the question and write a correct solution using simple loops and conditions. Do not worry about making the code faster or shorter. First make it work; other approaches can be learned later.
 
 ## How to use this document
 
-1.  Read the problem statement carefully.
-2.  Understand what each input value represents.
-3.  Study the examples and explain why each output is correct.
-4.  First try a normal `for` loop. Use nested loops when needed.
-5.  Test your logic with the given examples and one extra example.
-
-**Note:** Inputs are shown as Python variables for easy understanding.
-You do not need to write `input()` code or a LeetCode `class Solution`
-yet. Focus on the logic.
+1. Read the problem statement carefully.
+2. Understand what each input value represents.
+3. Study the examples and explain why each output is correct.
+4. First try the simplest direct solution (brute force). Use nested loops when needed.
+5. Test your logic with the given examples and one extra example.
 
 ------------------------------------------------------------------------
 
@@ -29,15 +42,12 @@ yet. Focus on the logic.
 **Concepts:** Nested lists, indexing, `sum()`, nested loops
 
 ### Problem statement
+A bank has several customers. The list `accounts` stores the money in their bank accounts.
 
-A bank has several customers. You are given a nested list called
-`accounts`.
+- Each inner list contains the account balances of one customer.
+- For example, `[1, 2, 3]` means that one customer has 1, 2, and 3 units of money in three accounts.
 
--   Each inner list represents one customer.
--   Each number inside an inner list represents the money in one of that
-    customer's bank accounts.
-
-Find the **maximum total money** owned by any one customer.
+Calculate the total money for each customer. Print the largest total.
 
 ### Example 1
 
@@ -92,20 +102,19 @@ maximum is `12`.
 
 ------------------------------------------------------------------------
 
-## Q2. Number of Good Pairs
+## Q2. Count Matching Pairs
 
 **Concepts:** List iteration, nested loops, comparison, counting
 
 ### Problem statement
+You are given a list of numbers called `nums`.
 
-You are given a list of integers called `nums`.
+Find all pairs of positions where the numbers are equal. Use two loops:
+- Pick one position.
+- Compare its number with the numbers at all the positions after it.
+- If both numbers are equal, increase the pair count by 1.
 
-A pair of indexes `(i, j)` is a **good pair** when:
-
--   `nums[i] == nums[j]`
--   `i < j`
-
-Count the total number of good pairs. Each pair is counted once.
+Print the total number of such pairs.
 
 ### Example 1
 
@@ -164,13 +173,11 @@ nums = [1, 2, 3, 4]
 **Concepts:** Iteration, comparison, membership (`in`), duplicate values
 
 ### Problem statement
+You are given a list of numbers called `nums`.
 
-You are given a list of integers called `nums`.
+Check whether the list contains any repeated number.
 
-Check whether at least one value appears more than once.
-
--   Return `True` if any value is repeated.
--   Return `False` if every value appears only once.
+Take each number one by one and compare it with the numbers that come after it. If you find the same number again, print `True`. If you finish checking the list and do not find any repeated number, print `False`.
 
 ### Example 1
 
@@ -227,11 +234,16 @@ True
 **Concepts:** List of strings, `split()`, `len()`, maximum value
 
 ### Problem statement
-
 You are given a list of sentences called `sentences`.
 
-Find the sentence that contains the greatest number of words and return
-that word count. Words are separated by spaces.
+Find the largest number of words in these sentences.
+
+Take each sentence one by one:
+1. Use `split()` to separate its words.
+2. Use `len()` to count the words.
+3. Compare this count with the largest count found so far.
+
+Print the largest word count.
 
 ### Example 1
 
@@ -239,7 +251,7 @@ that word count. Words are separated by spaces.
 
 ``` python
 sentences = [
-    "alice and bob love leetcode",
+    "alice and bob love practice",
     "i think so too",
     "this is great thanks very much"
 ]
@@ -288,7 +300,7 @@ sentences = ["Python is easy", "I am learning Python list", "Practice every day"
 
 ------------------------------------------------------------------------
 
-## Q5. Maximum Subarray
+## Q5. Find the Largest Sum of Neighbouring Numbers
 
 **Concepts:** Iteration, running sum, comparing totals
 
@@ -296,14 +308,17 @@ sentences = ["Python is easy", "I am learning Python list", "Practice every day"
 questions. First understand what a continuous part of a list means.
 
 ### Problem statement
+You are given a list of numbers called `nums`.
 
-You are given a list of integers called `nums`.
+Find the largest sum you can get by adding one or more numbers that are next to each other in the list.
 
-Find the **continuous, non-empty part** of the list that has the largest
-sum. Return that sum.
+Try every possible continuous part of the list:
+1. Choose a starting position.
+2. Start adding numbers from that position, one by one.
+3. After each addition, compare the current sum with the largest sum found so far.
+4. Repeat this for every starting position.
 
-A continuous part means you must choose elements next to each other. You
-cannot skip an element in the middle.
+Print the largest sum. You must choose at least one number.
 
 ### Example 1
 
@@ -359,21 +374,21 @@ maximum.
 
 # Level 2: Indexing and Basic List Operations
 
-## Q6. Build Array from Permutation
+## Q6. Create a New List Using Index Values
 
 **Concepts:** Indexing, list creation, `append()`
 
 ### Problem statement
+You are given a list of numbers called `nums`.
 
-You are given a list of integers called `nums`.
+Create a new list called `ans`.
 
-Create a new list named `ans` using this rule:
+For every position `i` in `nums`:
+1. Read the number at `nums[i]`.
+2. Use that number as an index and read the value at that index.
+3. Add that value to `ans`.
 
-`ans[i] = nums[nums[i]]`
-
-In simple words: 1. Take the value at index `i`. 2. Use that value as
-another index in `nums`. 3. Store the value found at that second index
-in the new list.
+After checking every position, print `ans`.
 
 ### Example 1
 
@@ -418,13 +433,13 @@ index.
 list
 
 ### Problem statement
+You are given a list of numbers called `nums`.
 
-You are given a list of integers called `nums`.
+Create a new list that contains all the values of `nums` two times.
 
-Create a new list by joining the original list with itself.
+For example, if `nums` is `[1, 2, 3]`, your new list should be `[1, 2, 3, 1, 2, 3]`.
 
-For example, if the original list is `[1, 2, 3]`, the new list should be
-`[1, 2, 3, 1, 2, 3]`.
+Print the new list.
 
 ### Example 1
 
@@ -475,15 +490,13 @@ nums = [5]
 **Concepts:** Iteration, cumulative sum, `append()`
 
 ### Problem statement
+You are given a list of numbers called `nums`.
 
-You are given a list of integers called `nums`.
+Create a new list that stores the running total.
 
-Create a new list in which each position contains the sum of all values
-from the beginning of the original list up to that position.
+Start with a total of `0`. Read the numbers from left to right. Add each number to the total and add the updated total to your new list.
 
--   First result = first value.
--   Second result = first value + second value.
--   Third result = first value + second value + third value.
+Print the new list after checking all the numbers.
 
 ### Example 1
 
@@ -538,14 +551,13 @@ nums = [3, 1, 2, 10, 1]
 order
 
 ### Problem statement
+You are given a list of numbers called `nums`.
 
-You are given a list of integers called `nums`.
+Create a new list in this order:
+1. First, add all the numbers that are not zero.
+2. After that, add one zero for every zero you found in the original list.
 
-Move all zero values to the end of the list.
-
-Rules: - Keep all non-zero values in their original relative order. - Do
-not change the total number of elements. - All zero values must appear
-at the end.
+Print the new list.
 
 ### Example 1
 
@@ -601,18 +613,13 @@ nums = [1, 2, 3]
 **Concepts:** Iteration, comparison, filtering, list creation
 
 ### Problem statement
+You are given a list of numbers called `nums` and another number called `val`.
 
-You are given a list of integers called `nums` and another integer
-called `val`.
+Create a new list. Check every number in `nums` one by one:
+- If the number is not equal to `val`, add it to the new list.
+- If the number is equal to `val`, do not add it.
 
-Remove every occurrence of `val` from the list.
-
-For this beginner exercise, create and return a **new list** containing
-only the values that are not equal to `val`.
-
-**LeetCode note:** The original LeetCode problem asks you to modify the
-given list in place and return the number of remaining elements. We are
-using a new-list version first to focus on the filtering concept.
+Print the new list.
 
 ### Example 1
 
@@ -671,16 +678,17 @@ in the result.
 **Concepts:** Indexing, splitting positions, creating a new list
 
 ### Problem statement
+You are given a list called `nums` and a number `n`.
 
-You are given a list named `nums` containing `2 * n` elements.
+The first `n` values form the first group. The next `n` values form the second group.
 
-The first `n` elements belong to one group, and the next `n` elements
-belong to another group.
+Create a new list by taking:
+- The first value from the first group.
+- The first value from the second group.
+- The second value from the first group.
+- The second value from the second group.
 
-Create a new list by taking one element from the first group, then one
-from the second group, repeatedly.
-
-Required order: `[x1, y1, x2, y2, ..., xn, yn]`.
+Continue in the same way until all values have been added. Print the new list.
 
 ### Example 1
 
@@ -737,21 +745,16 @@ n = 2
 **Concepts:** `max()`, comparison, Boolean values, creating a new list
 
 ### Problem statement
+Each child has some candies. You are given a list called `candies` and a number called `extraCandies`.
 
-Each child has some candies. You are given a list called `candies` and
-an integer called `extraCandies`.
+First, find the largest number of candies any child currently has.
 
-You can give all the extra candies to one child at a time.
+Now check each child one by one:
+1. Add `extraCandies` to that child's candies.
+2. Compare the new total with the largest current number of candies.
+3. Add `True` to the result if the new total is equal to or greater than the largest number. Otherwise, add `False`.
 
-For every child, check whether that child would have the greatest number
-of candies after receiving all the extra candies.
-
-Create a new list containing `True` or `False` for each child.
-
--   `True` means the child can have the greatest number of candies.
--   `False` means the child cannot reach the current maximum.
--   A child can tie with another child and still count as having the
-    greatest number.
+Print the result list.
 
 ### Example 1
 
@@ -804,21 +807,22 @@ extraCandies = 10
 
 ------------------------------------------------------------------------
 
-## Q13. How Many Numbers Are Smaller Than the Current Number?
+## Q13. Count Smaller Numbers
 
 **Concepts:** Nested loops, comparison, counting
 
 ### Problem statement
+You are given a list of numbers called `nums`.
 
-You are given a list of integers called `nums`.
+For every number in the list, count how many numbers in the whole list are smaller than it.
 
-For every element, count how many elements in the list are strictly
-smaller than it.
+Use two loops:
+1. Pick one number from the list.
+2. Compare it with every number in the list.
+3. Increase its count whenever you find a smaller number.
+4. Add that count to a new result list.
 
-Create a new list containing these counts in the same order as the
-original list.
-
-**Strictly smaller** means equal values must not be counted.
+Repeat this for every number and print the result list.
 
 ### Example 1
 
@@ -875,15 +879,16 @@ nums = [7, 7, 7, 7]
 **Concepts:** List iteration, digit counting, conditions, `len()`
 
 ### Problem statement
+You are given a list of positive numbers called `nums`.
 
-You are given a list of positive integers called `nums`.
+Count how many numbers have an even number of digits.
 
-Count how many numbers contain an even number of digits.
+Check each number one by one:
+1. Convert the number into a string using `str()`.
+2. Use `len()` to count its digits.
+3. If the digit count is even, increase your answer by 1.
 
-For example: - `12` has 2 digits → even. - `345` has 3 digits → odd. -
-`1234` has 4 digits → even.
-
-Return the total count of numbers that have an even number of digits.
+Print the final count.
 
 ### Example 1
 
@@ -941,14 +946,13 @@ nums = [10, 100, 1000, 10000]
 **Concepts:** List indexing, digit operations, carry, updating elements
 
 ### Problem statement
+You are given a list called `digits`. It contains the digits of a number from left to right.
 
-You are given a list of digits representing a non-negative integer. Each
-list element contains one digit, arranged from left to right.
+Add `1` to the number and print the answer as a list of digits.
 
-Add `1` to the number and return the resulting digits as a list.
+For example, if `digits = [1, 2, 3]`, the number is `123`. After adding `1`, the answer is `[1, 2, 4]`.
 
-For this exercise, do not convert the entire list into an integer. Think
-about how addition works from the last digit, including carry.
+Also check what happens when the last digit is `9`, such as `[1, 2, 9]` or `[9, 9, 9]`.
 
 ### Example 1
 
@@ -1009,17 +1013,13 @@ beginning.
 removing duplicates
 
 ### Problem statement
+You are given a list of numbers called `nums`. The numbers are already arranged in increasing order. Some numbers may appear more than once.
 
-You are given a list of integers sorted in non-decreasing order.
+Create a new list in which every number appears only one time.
 
-Remove duplicate values so that each value appears only once.
+Check the numbers from left to right. Add a number to the new list only when it is different from the last number you added.
 
-For this beginner exercise, create a **new list** containing the unique
-values in their original sorted order.
-
-**LeetCode note:** The original problem asks you to modify the given
-list in place and return the number of unique values. We are using a
-new-list version first to make the concept easier.
+Print the new list.
 
 ### Example 1
 
@@ -1073,19 +1073,16 @@ unchanged.
 **Concepts:** Combining lists, indexing, sorting, list modification
 
 ### Problem statement
+You are given two already sorted lists, `nums1` and `nums2`.
 
-You are given two lists, `nums1` and `nums2`, which are already sorted
-in non-decreasing order.
+The first `m` values of `nums1` are the actual numbers. Ignore any extra values after those first `m` positions. The list `nums2` contains `n` numbers.
 
-You are also given: - `m`: number of valid elements in `nums1`. - `n`:
-number of elements in `nums2`.
+Create a new list:
+1. Take the first `m` values from `nums1`.
+2. Add all values from `nums2`.
+3. Arrange all the collected numbers in increasing order.
 
-In the original LeetCode problem, `nums1` has enough extra spaces at the
-end to hold all elements from `nums2`. These extra spaces contain zeros
-and are not part of the valid data.
-
-For this beginner exercise, create a new list by combining the valid
-elements from both lists and keeping the result sorted.
+Print the new list.
 
 ### Example 1
 
@@ -1143,20 +1140,18 @@ n = 1
 
 ------------------------------------------------------------------------
 
-## Q18. Array Partition
+## Q18. Make Pairs and Get the Largest Total
 
 **Concepts:** Sorting, pairs, `min()`, sum
 
 ### Problem statement
+You are given a list containing an even number of values.
 
-You are given a list containing `2n` integers.
+Make pairs using all the numbers. For each pair, choose the smaller number. Add the chosen numbers to get a total.
 
-Divide the numbers into pairs. Every number must be used exactly once.
+Try different ways of making the pairs. Calculate the total for each arrangement and find the largest total.
 
-For every pair, take the smaller value. Add all these smaller values
-together.
-
-Your task is to make the total as large as possible.
+Print the largest total.
 
 ### Example 1
 
@@ -1214,15 +1209,16 @@ nums = [1, 1]
 **Concepts:** List indexing, nested loops, comparison, finding pairs
 
 ### Problem statement
+You are given a list of numbers called `nums` and a number called `target`.
 
-You are given a list of integers called `nums` and an integer called
-`target`.
+Find two different positions whose values add up to `target`.
 
-Find two different positions in the list whose values add up to the
-target. Return the **indexes** of those two values.
+Use two loops:
+1. Choose a number from the list using the first loop.
+2. Compare it with the numbers after it using the second loop.
+3. If their sum is equal to `target`, print the two positions.
 
-Rules: - You cannot use the same position twice. - There is exactly one
-valid answer. - You may return the two indexes in any order.
+You must use two different positions. The question has exactly one correct pair.
 
 ### Example 1
 
@@ -1278,22 +1274,21 @@ values are equal, but the indexes are different.
 
 ------------------------------------------------------------------------
 
-## Q20. Find Pivot Index
+## Q20. Find the Balance Position
 
 **Concepts:** List indexing, left sum, right sum, running total
 
 ### Problem statement
+You are given a list of numbers called `nums`.
 
-You are given a list of integers called `nums`.
+Find a position where the sum of the numbers on its left is equal to the sum of the numbers on its right. Do not include the number at that position in either sum.
 
-Find the **pivot index**.
+Check every position one by one:
+1. Add all numbers before that position.
+2. Add all numbers after that position.
+3. If both sums are equal, print that position and stop checking.
 
-An index is a pivot index when: - The sum of all elements strictly to
-its left is equal to the sum of all elements strictly to its right. -
-The value at the pivot index is not included in either sum.
-
-If more than one pivot index exists, return the leftmost one. If no
-pivot index exists, return `-1`.
+If you check every position and do not find one where the sums are equal, print `-1`.
 
 ### Example 1
 
@@ -1349,49 +1344,10 @@ elements on the left. The right sum is `1 + (-1) = 0`. Therefore, index
 
 ------------------------------------------------------------------------
 
-# Suggested Classroom Practice Plan
+**For this assignment, a correct and understandable solution is more important than a short or highly optimised solution.**
 
-Use this order to help students build confidence gradually.
+The main goal is to understand how lists, indexes, loops, conditions, and nested lists work together.
 
-  Practice session   Problems        Main focus
-  ------------------ --------------- ---------------------------------------
-  Session 1          Q1, Q3, Q4      Nested lists, duplicates, strings
-  Session 2          Q2, Q6, Q7      Nested loops, indexing, concatenation
-  Session 3          Q8, Q9, Q10     Running total, updating and filtering
-  Session 4          Q11, Q12, Q13   Index positions, conditions, counting
-  Session 5          Q14, Q15        Digit counting, carry, index updates
-  Session 6          Q16, Q17, Q18   Duplicates, merging, sorting
-  Session 7          Q19, Q20        Pair finding, left and right sums
-
-## Student Checklist
-
-Before submitting a solution, check the following:
-
--   [ ] Did I understand what each input value represents?
--   [ ] Did I identify exactly what the output should contain?
--   [ ] Did I check the examples manually?
--   [ ] Did I handle repeated values where needed?
--   [ ] Did I consider an empty list if the problem allows it?
--   [ ] Did I check the first and last indexes?
--   [ ] Did I test my code with more than one example?
-
-## Teacher's Note
-
-For concept building, do not ask students to optimise every solution
-immediately.
-
-A useful learning sequence is:
-
-1.  First, solve using a normal `for` loop.
-2.  Use nested loops when needed.
-3.  Use a new empty list and `append()` when building a result.
-4.  Practise indexing and slicing separately.
-5.  Discuss a better approach only after students understand the basic
-    logic.
-
-**The main goal is not to solve 20 questions quickly. The goal is to
-understand how lists, indexes, loops, conditions, and nested lists work
-together.**
 
 ------------------------------------------------------------------------
 
