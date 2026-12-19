@@ -1,7 +1,7 @@
-# Practice Worksheet: Lists, Tuples, and Sets
+# Practice Worksheet: Lists, Tuples, Sets and Dictionary
 
-**Total Questions:** 30  
-**Sections:** Set (10) · Tuple (10) · Mixed List, Tuple, and Set (10)
+**Total Questions:** 55  
+**Sections:** Set (10) · Tuple (10) · Dictionary (15) · Dictionary Logic (5) · Mixed Collections (15)
 
 ## Instructions
 
@@ -1091,3 +1091,720 @@ Total unique subjects: 5
 # End of Worksheet
 
 **Practice advice:** Try to solve the questions in order. First understand the input, then identify which collection (list, tuple, or set) is most suitable. Use the hints only when needed, and test your code with additional inputs after solving each question.
+
+---
+# Section D: Dictionary Practice (15 Questions)
+
+## Q31. Access Dictionary Values
+
+**Difficulty:** Easy
+
+### Problem
+
+You are given a dictionary containing a student's name, age, and city. Print the student's name and city on separate lines using dictionary keys.
+
+### Sample Input
+```python
+{'name': 'Raju', 'age': 26, 'city': 'Kalol'}
+```
+
+### Sample Output
+```text
+Raju
+Kalol
+```
+
+### Hint
+- Use square brackets to access a value using its key.
+- Access the values using the keys `name` and `city`.
+
+---
+
+## Q32. Access a Missing Key Safely
+
+**Difficulty:** Easy
+
+### Problem
+
+You are given a dictionary containing a student's name, age, and city. Try to access the `grade` key. If the key does not exist, print `Grade key not found!` instead of causing an error.
+
+### Sample Input
+```python
+{'name': 'Raju', 'age': 26, 'city': 'Kalol'}
+```
+
+### Sample Output
+```text
+Grade key not found!
+```
+
+### Hint
+- Use the `get()` method.
+- Pass the message as the second argument to `get()`.
+
+---
+
+## Q33. Remove a Key Using `pop()`
+
+**Difficulty:** Easy
+
+### Problem
+
+You are given a dictionary containing a student's name, age, and city. Remove the `grade` key using `pop()`. If the key does not exist, display `Grade key not found!`. Print the dictionary after the operation.
+
+### Sample Input
+```python
+{'name': 'Raju', 'age': 26, 'city': 'Kalol'}
+```
+
+### Sample Output
+```text
+Grade key not found!
+{'name': 'Raju', 'age': 26, 'city': 'Kalol'}
+```
+
+### Hint
+- Use `pop(key, default_value)`.
+- The default value is returned when the key is missing.
+- A missing key should not change the dictionary.
+
+---
+
+## Q34. Remove the Last Inserted Item
+
+**Difficulty:** Easy
+
+### Problem
+
+You are given a dictionary containing three student details. Remove the last inserted key-value pair using `popitem()`. Print the removed pair and then print the updated dictionary.
+
+### Sample Input
+```python
+{'name': 'Raju', 'age': 26, 'city': 'Kalol'}
+```
+
+### Sample Output
+```text
+('city', 'Kalol')
+{'name': 'Raju', 'age': 26}
+```
+
+### Hint
+- Use the `popitem()` method.
+- It returns the removed key-value pair as a tuple.
+
+---
+
+## Q35. Empty a Dictionary
+
+**Difficulty:** Easy
+
+### Problem
+
+You are given a dictionary containing a student's details. Remove all items from the dictionary using `clear()` and print the dictionary.
+
+### Sample Input
+```python
+{'name': 'Raju', 'age': 26, 'city': 'Kalol'}
+```
+
+### Sample Output
+```python
+{}
+```
+
+### Hint
+- Use the `clear()` method.
+- It removes all key-value pairs but keeps the dictionary variable.
+
+---
+
+## Q36. Delete a Particular Key
+
+**Difficulty:** Easy
+
+### Problem
+
+You are given a dictionary containing a student's name, age, and city. Delete the `name` key using the `del` statement. Print the updated dictionary.
+
+### Sample Input
+```python
+{'name': 'Raju', 'age': 26, 'city': 'Kalol'}
+```
+
+### Sample Output
+```python
+{'age': 26, 'city': 'Kalol'}
+```
+
+### Hint
+- Use `del dictionary[key]`.
+- The key must exist for this operation.
+
+---
+
+## Q37. Display Dictionary Keys, Values, and Items
+
+**Difficulty:** Easy
+
+### Problem
+
+You are given a dictionary containing three student details. Print its keys, values, and key-value pairs. Then print each key-value pair on a separate line using tuple unpacking in a loop.
+
+### Sample Input
+```python
+{'name': 'Raju', 'age': 26, 'city': 'Kalol'}
+```
+
+### Sample Output
+```text
+Keys: dict_keys(['name', 'age', 'city'])
+Values: dict_values(['Raju', 26, 'Kalol'])
+Items: dict_items([('name', 'Raju'), ('age', 26), ('city', 'Kalol')])
+name Raju
+age 26
+city Kalol
+```
+
+### Hint
+- Use `keys()`, `values()`, and `items()`.
+- Use `for key, value in dictionary.items()` to unpack each pair.
+- Dictionary item order follows insertion order.
+
+---
+
+## Q38. Check Whether a Key Exists
+
+**Difficulty:** Easy
+
+### Problem
+
+You are given a dictionary containing a student's name, age, and city. Take a key as input. Print `Key Found` if the key exists in the dictionary; otherwise, print `Key Not Found`.
+
+### Sample Input 1
+```text
+city
+```
+
+### Sample Output 1
+```text
+Key Found
+```
+
+### Sample Input 2
+```text
+grade
+```
+
+### Sample Output 2
+```text
+Key Not Found
+```
+
+### Hint
+- Use the `in` membership operator.
+- By default, membership testing on a dictionary checks its keys.
+
+---
+
+## Q39. Understand Shallow Copy with a Nested Dictionary
+
+**Difficulty:** Medium
+
+### Problem
+
+You are given a dictionary containing a student's name, age, and a nested dictionary named `address`. Create a shallow copy using `copy()`. Change the age in the copied dictionary and change the city inside its nested dictionary. Print both dictionaries.
+
+### Sample Input
+```python
+{'name': 'Aman', 'age': 19, 'address': {'city': 'Delhi'}}
+```
+
+### Sample Output
+```python
+{'name': 'Aman', 'age': 19, 'address': {'city': 'Mumbai'}}
+{'name': 'Aman', 'age': 20, 'address': {'city': 'Mumbai'}}
+```
+
+### Hint
+- Use `copy()` to create a shallow copy.
+- Changing a top-level value does not change the original dictionary.
+- The nested dictionary is shared, so changing it is visible through both dictionaries.
+
+---
+
+## Q40. Add a Default Value Using `setdefault()`
+
+**Difficulty:** Medium
+
+### Problem
+
+You are given a dictionary containing a student's name and age. Use `setdefault()` to add the key `city` with the value `Kalol` if the key is missing. Print the value returned by `setdefault()` and then print the dictionary.
+
+### Sample Input
+```python
+{'name': 'Sumit', 'age': 19}
+```
+
+### Sample Output
+```text
+Kalol
+{'name': 'Sumit', 'age': 19, 'city': 'Kalol'}
+```
+
+### Hint
+- Use `setdefault(key, default_value)`.
+- It inserts the default value only when the key is absent.
+- If the key already exists, its existing value is returned and not replaced.
+
+---
+
+## Q41. Create a Dictionary Using `fromkeys()`
+
+**Difficulty:** Medium
+
+### Problem
+
+You are given a tuple of subject names. Create a dictionary in which every subject is a key and every value is `Not Started`. Print the dictionary.
+
+### Sample Input
+```python
+('Python', 'Java', 'C++')
+```
+
+### Sample Output
+```python
+{'Python': 'Not Started', 'Java': 'Not Started', 'C++': 'Not Started'}
+```
+
+### Hint
+- Use `dict.fromkeys(iterable, value)`.
+- The same default value is assigned to every key.
+
+---
+
+## Q42. Calculate Dictionary Statistics
+
+**Difficulty:** Medium
+
+### Problem
+
+You are given a dictionary containing students and their marks. Print:
+1. The number of students.
+2. The highest mark.
+3. The lowest mark.
+4. The total marks.
+
+### Sample Input
+```python
+{'Aman': 85, 'Riya': 92, 'Karan': 78}
+```
+
+### Sample Output
+```text
+Number of students: 3
+Highest mark: 92
+Lowest mark: 78
+Total marks: 255
+```
+
+### Hint
+- Use `len()` to count dictionary entries.
+- Use `values()` to get the marks.
+- Use `max()`, `min()`, and `sum()` on the values.
+
+---
+
+## Q43. Sort Dictionary Keys and Values
+
+**Difficulty:** Medium
+
+### Problem
+
+You are given a dictionary containing students and their marks. Print the student names in alphabetical order. Then print the marks in ascending order.
+
+### Sample Input
+```python
+{'Aman': 85, 'Riya': 92, 'Karan': 78}
+```
+
+### Sample Output
+```text
+Students: ['Aman', 'Karan', 'Riya']
+Marks: [78, 85, 92]
+```
+
+### Hint
+- Use `sorted()` on the dictionary to sort its keys.
+- Use `sorted(dictionary.values())` to sort its values.
+- `sorted()` returns a list.
+
+---
+
+## Q44. Find Products Above a Minimum Price
+
+**Difficulty:** Medium
+
+### Problem
+
+Given a dictionary of products and prices, print the names of all products whose price is at least the given minimum price. Print the names in alphabetical order, one per line.
+
+### Sample Input
+```python
+{'tea': 40, 'coffee': 80, 'juice': 60, 'water': 20}
+60
+```
+
+### Sample Output
+```text
+coffee
+juice
+```
+
+### Hint
+- Use `items()` to access each product name and price, or iterate over the keys.
+- Use `filter()` with a `lambda` function to keep products whose price is greater than or equal to the minimum.
+- Use `sorted()` to print the names alphabetically.
+- A product priced exactly at the minimum must be included.
+
+---
+
+## Q45. Find the Student with the Highest and Lowest Marks
+
+**Difficulty:** Medium
+
+### Problem
+
+You are given a dictionary mapping student names to their marks. Print the name of the student with the highest marks and the name of the student with the lowest marks.
+
+Assume that no two students have the same marks.
+
+### Sample Input
+```python
+{'Aman': 85, 'Riya': 92, 'Karan': 78}
+```
+
+### Sample Output
+```text
+Highest scorer: Riya
+Lowest scorer: Karan
+```
+
+### Hint
+- Use `max()` and `min()` on the dictionary.
+- Use the `key` parameter with `dictionary.get` to compare students by their marks.
+- Calling `max(dictionary)` without `key` compares the dictionary keys, not the values.
+
+---
+
+# Section E: Dictionary Logic Practice (5 Questions)
+
+These questions focus on using dictionary operations to solve small real-world data problems. Use only the concepts covered in class.
+
+## Q46. Reverse a Name-to-ID Dictionary
+
+**Difficulty:** Medium
+
+### Problem
+
+Given a dictionary mapping names to unique ID numbers, create and print a new dictionary mapping each ID number to its name.
+
+### Sample Input
+```python
+{'Asha': 101, 'Ravi': 102, 'Mina': 103}
+```
+
+### Sample Output
+```python
+{101: 'Asha', 102: 'Ravi', 103: 'Mina'}
+```
+
+### Hint
+- Create an empty dictionary.
+- Visit each key-value pair using `items()`.
+- Use the original value as the new key and the original key as the new value.
+
+---
+
+## Q47. Combine Marks from Two Subjects
+
+**Difficulty:** Medium
+
+### Problem
+
+You are given two dictionaries containing student names and their marks in two different subjects. Create a new dictionary containing each student's total marks.
+
+Assume both dictionaries contain the same student names.
+
+### Sample Input
+```python
+{'Aman': 40, 'Riya': 45, 'Karan': 35}
+{'Aman': 45, 'Riya': 40, 'Karan': 42}
+```
+
+### Sample Output
+```python
+{'Aman': 85, 'Riya': 85, 'Karan': 77}
+```
+
+### Hint
+- Create an empty dictionary for the total marks.
+- Iterate over the first dictionary's keys.
+- Add the marks from both dictionaries for each student.
+
+---
+
+## Q48. Count the Frequency of Each Character
+
+**Difficulty:** Medium
+
+### Problem
+
+Given a string, create a dictionary that stores each character and the number of times it appears. Ignore spaces. Print the resulting dictionary.
+
+Treat uppercase and lowercase characters as different characters.
+
+### Sample Input
+```text
+banana
+```
+
+### Sample Output
+```python
+{'b': 1, 'a': 3, 'n': 2}
+```
+
+### Hint
+- Start with an empty dictionary.
+- Visit each character in the string.
+- If the character already exists, increase its count.
+- Otherwise, add it with an initial count of 1.
+
+---
+
+## Q49. List Employees by Department
+
+**Difficulty:** Medium
+
+### Problem
+
+Given a dictionary of departments and employee lists, print each employee with their department. If an employee belongs to multiple departments, show all department names separated by a comma and a space.
+
+Print one `employee: department` line per employee, sorting lines alphabetically by employee name.
+
+### Sample Input
+```python
+{'Sales': ['Asha', 'Ravi'], 'Tech': ['Mina', 'Ravi']}
+```
+
+### Sample Output
+```text
+Asha: Sales
+Mina: Tech
+Ravi: Sales, Tech
+```
+
+### Hint
+- Create a dictionary in which each employee is a key and their departments are collected as values.
+- Use nested loops to visit each department and its employees.
+- Use a list to collect department names for each employee.
+- Sort employee names before printing.
+- Use `join()` to display multiple department names on one line.
+
+---
+
+## Q50. Find Common Subjects and Their Students
+
+**Difficulty:** Medium
+
+### Problem
+
+You are given a dictionary mapping student names to sets of subjects they have selected.
+
+Print each subject that has been selected by at least two students, along with the student names who selected it. Print subjects in alphabetical order. Print student names in alphabetical order.
+
+### Sample Input
+```python
+{
+    'Asha': {'Python', 'Java'},
+    'Ravi': {'Python', 'C++'},
+    'Mina': {'Java', 'Python'}
+}
+```
+
+### Sample Output
+```text
+C++: Ravi
+Java: Asha, Mina
+Python: Asha, Mina, Ravi
+```
+
+### Hint
+- Use a dictionary to collect subject names and their student names.
+- Use nested loops to visit each student's subjects.
+- Keep track of the students who selected each subject.
+- Print only subjects selected by at least two students.
+- Sort the subject names and student names before printing.
+
+---
+
+# Section F: Mixed Practice — List, Tuple, Set, and Dictionary (5 Questions)
+
+These questions combine the collection concepts practised in the earlier sections. Choose suitable collections to solve each problem.
+
+## Q51. Create a Frequency Dictionary from a List
+
+**Difficulty:** Medium
+
+### Problem
+
+Take `n` integers as input and store them in a list. Create a dictionary in which each distinct number is a key and its frequency is the value. Print the dictionary.
+
+### Sample Input
+```text
+8
+10 20 10 30 20 10 40 20
+```
+
+### Sample Output
+```python
+{10: 3, 20: 3, 30: 1, 40: 1}
+```
+
+### Hint
+- Store the input numbers in a list.
+- Use a dictionary to maintain the frequency of each number.
+- Increase the count when a number is already present.
+
+---
+
+## Q52. Find Common Students in Two Subject Records
+
+**Difficulty:** Medium
+
+### Problem
+
+You are given two dictionaries. Each dictionary maps a subject to a list of students who selected it.
+
+Find the students who are present in both subject records. Print the common student names in alphabetical order as a tuple.
+
+### Sample Input
+```python
+{'Python': ['Asha', 'Ravi', 'Mina']}
+{'Java': ['Ravi', 'Mina', 'Karan']}
+```
+
+### Sample Output
+```python
+('Mina', 'Ravi')
+```
+
+### Hint
+- Get the student lists from both dictionaries.
+- Convert the lists into sets.
+- Use intersection to find common students.
+- Sort the result and convert it into a tuple.
+
+---
+
+## Q53. Group Numbers by Their Remainder
+
+**Difficulty:** Medium
+
+### Problem
+
+Take `n` integers and store them in a list. Group the numbers according to their remainder when divided by 3.
+
+Create a dictionary with the possible remainders `0`, `1`, and `2` as keys. Store the corresponding numbers in lists. Keep the original order of the numbers.
+
+### Sample Input
+```text
+7
+3 4 5 6 7 8 9
+```
+
+### Sample Output
+```python
+{0: [3, 6, 9], 1: [4, 7], 2: [5, 8]}
+```
+
+### Hint
+- Create a dictionary with three keys: `0`, `1`, and `2`.
+- Use an empty list as the value for each key.
+- Visit each number and use `% 3` to determine its group.
+- Append the number to the corresponding list.
+
+---
+
+## Q54. Find Products Available in Both Stores
+
+**Difficulty:** Medium
+
+### Problem
+
+Two stores maintain product records as dictionaries, where product names are keys and their quantities are values.
+
+Print the product names available in both stores. For each common product, print the combined quantity from both stores. Print the products alphabetically.
+
+### Sample Input
+```python
+{'tea': 10, 'coffee': 5, 'juice': 8}
+{'coffee': 7, 'juice': 4, 'water': 12}
+```
+
+### Sample Output
+```text
+coffee: 12
+juice: 12
+```
+
+### Hint
+- Use dictionary keys to identify common products.
+- Convert the keys into sets and find their intersection.
+- Use the common product names to access quantities in both dictionaries.
+- Sort the common product names before printing.
+
+---
+
+## Q55. Create a Student Result Summary
+
+**Difficulty:** Medium
+
+### Problem
+
+You are given a dictionary in which each student's name maps to a tuple containing marks in three subjects.
+
+Create a new dictionary in which each student's name maps to their total marks.
+
+Then print:
+1. The total marks of each student in alphabetical order.
+2. The names of students whose total marks are at least 240, as a set.
+3. The highest total marks.
+
+### Sample Input
+```python
+{
+    'Riya': (85, 90, 88),
+    'Aman': (80, 75, 82),
+    'Karan': (95, 90, 92),
+    'Mina': (70, 80, 75)
+}
+```
+
+### Sample Output
+```text
+Aman: 237
+Karan: 277
+Mina: 225
+Riya: 263
+
+Students scoring at least 240: {'Karan', 'Riya'}
+Highest total marks: 277
+```
+
+### Hint
+- Use the tuple of marks to calculate each student's total.
+- Store the totals in a new dictionary.
+- Use `sorted()` to print student names alphabetically.
+- Use a set to store the names whose total is at least 240.
+- Use `max()` on the total marks to find the highest total.
