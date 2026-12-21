@@ -163,13 +163,12 @@ class MediaPlayer {
     }
 }
 class VideoPlayer extends MediaPlayer {
-    play() {
+    play {
         console.log("Playing video with subtitles");
     }
 }
 const v = new VideoPlayer();
 v.play();
-MediaPlayer.prototype.play.call(v);
 ```
 
 **Q2. Debug the code & Guess the output**  
