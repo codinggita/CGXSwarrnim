@@ -1,4 +1,4 @@
-# JavaScript – Classes & Inheritance: Student Assignments  
+# Assignment – Classes & Inheritance in JavaScript  
 
 
 **Format for every section**  
