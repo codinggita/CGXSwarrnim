@@ -183,7 +183,7 @@ class NotificationService {
 }
 class PushNotification extends NotificationService {
     send() {
-        super.send();
+        super.send;
         console.log("Push notification delivered");
     }
 }
