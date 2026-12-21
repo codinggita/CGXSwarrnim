@@ -219,7 +219,7 @@ const obj = new Z();
 obj.showX();
 ```
 
-**Q2. Debug the code & Guess the output**  
+**Q2. Guess the output**  
 ```javascript
 class Machine {
     power() { console.log("Power ON"); }
@@ -255,7 +255,7 @@ Demonstrate hierarchical inheritance: Create a parent class `Document` with a me
 ```javascript
 class Camera {
     constructor(megapixels) {
-        this.megapixels = megapixels;
+        this.megaPixels = megapixels;
     }
 }
 const c1 = Camera(48);
@@ -270,7 +270,7 @@ class Pen {
     }
 }
 const p1 = new Pen("Blue");
-const p2 = p1;
+const p2 = [...p1];
 p2.color = "Black";
 console.log(p1.color);
 console.log(p2.color);
