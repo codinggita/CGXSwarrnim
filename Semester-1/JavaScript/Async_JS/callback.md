@@ -289,14 +289,4 @@ getUser(function(user) {
 
 ---
 
-**Answer Key Suggestions** (for self-checking):
 
-1. b  
-2. b  
-3. b  
-4. b  
-5. A → C → B  
-6. First → Second → Third  
-7. Start → End → (after 2s) Middle  
-
-Would you like me to also provide the **full answers with explanations** for all questions?
