@@ -1,14 +1,22 @@
-# Callbacks in JavaScript  
+# Callbacks in JavaScript
+
 ---
+
 ### 1. What is a Callback?
+
 A **callback** is a function that is passed as an argument to another function and is executed **later** (after some work is done).
 
 Simple idea:  
 “When you finish this task, **call this function**.”
 
+### Activity Time
+
+**Q1.** In your own words, explain what a callback function is and why it is useful.
+
 ---
 
 ### 2. Why Do We Use Callbacks?
+
 JavaScript is single-threaded. Callbacks help us handle **asynchronous** tasks without blocking the rest of the code.
 
 Common uses:
@@ -16,6 +24,10 @@ Common uses:
 - Event listeners (`addEventListener`)
 - Array methods (`forEach`, `map`, `filter`)
 - Older ways of handling API calls / file reading
+
+### Activity Time
+
+**Q1.** Why are callbacks useful in a single-threaded language like JavaScript? Give two common examples where they are used.
 
 ---
 
@@ -42,32 +54,139 @@ Goodbye!
 
 Here, `sayBye` is the **callback**.
 
+### Activity Time
+
+**Q1.** Create a function called `processName` that takes a name and a callback. Print a greeting and then call the callback. Pass a callback that prints `"Welcome!"`.
+
 ---
 
-### 4. Callback with Asynchronous Code
+### 4. Types of Callbacks
+
+#### A. Synchronous Callbacks
+
+The callback is executed **immediately** (or almost immediately) during the execution of the higher-order function.
+
+**Examples:**
+- Array methods: `forEach`, `map`, `filter`, `reduce`, `find`
+- `Array.sort()`
 
 ```js
-console.log("1. Start");
+const numbers = [1, 2, 3, 4];
+
+numbers.forEach(function(num) {
+  console.log(num * 2); // This runs immediately for each element
+});
+```
+
+#### B. Asynchronous Callbacks
+
+The callback is executed **later**, after some asynchronous operation finishes.
+
+**Examples:**
+- `setTimeout` / `setInterval`
+- Event listeners (`addEventListener`)
+- Node.js file system methods (`fs.readFile`)
+- Database queries (older style)
+
+```js
+console.log("Start");
 
 setTimeout(function() {
-  console.log("2. This runs after 2 seconds");
+  console.log("This runs after 2 seconds");
 }, 2000);
 
-console.log("3. End");
+console.log("End");
 ```
 
 **Output:**
 ```
-1. Start
-3. End
-2. This runs after 2 seconds
+Start
+End
+This runs after 2 seconds
 ```
 
-The function inside `setTimeout` is a **callback**. It runs later.
+### Activity Time
+
+**Q1.** Write one program using a **synchronous** callback (`forEach`) and another using an **asynchronous** callback (`setTimeout`). Observe and note the difference in execution order.
 
 ---
 
-### 5. Callback Hell (The Problem)
+### 5. Higher-Order Functions
+
+A function that takes another function as an argument (or returns a function) is called a **Higher-Order Function**.
+
+Most functions that accept callbacks are higher-order functions.
+
+```js
+function calculate(a, b, operation) {
+  return operation(a, b);
+}
+
+function add(x, y) {
+  return x + y;
+}
+
+function multiply(x, y) {
+  return x * y;
+}
+
+console.log(calculate(5, 3, add));       // 8
+console.log(calculate(5, 3, multiply));  // 15
+```
+
+In the above example, `calculate` is the higher-order function. Array methods like `forEach`, `map`, `filter`, and `reduce` are also considered higher-order functions (Built-in HOFs) in JavaScript.
+
+### Activity Time
+
+**Q1.** Create a higher-order function called `operate` that takes two numbers and a callback. Use it with addition and multiplication callbacks.
+
+---
+
+### 6. Common Real-World Examples
+
+#### Example 1: setTimeout
+
+```js
+function greet(name) {
+  console.log(`Hello, ${name}!`);
+}
+
+setTimeout(greet, 1000, "Alex"); // "Alex" is passed as argument to greet
+```
+
+#### Example 2: Event Listener
+
+```js
+const button = document.querySelector("button");
+
+button.addEventListener("click", function() {
+  console.log("Button was clicked!");
+});
+```
+
+#### Example 3: Array Methods
+
+```js
+const users = [
+  { name: "Alice", age: 25 },
+  { name: "Bob", age: 17 },
+  { name: "Charlie", age: 30 }
+];
+
+const adults = users.filter(function(user) {
+  return user.age >= 18;
+});
+
+console.log(adults);
+```
+
+### Activity Time
+
+**Q1.** Create an array of numbers and use the `filter` method with a callback to get only the even numbers. Print the result.
+
+---
+
+### 7. Callback Hell (The Problem)
 
 When you nest many callbacks inside each other, the code becomes hard to read and maintain.
 
@@ -84,18 +203,27 @@ getUser(function(user) {
 
 This pyramid shape is called **Callback Hell** (or Pyramid of Doom).
 
+### Activity Time
+
+**Q1.** What is Callback Hell? Why does it make code difficult to maintain?
+
 ---
 
-### 6. How to Avoid Callback Hell
+### 8. How to Avoid Callback Hell
+
 Modern JavaScript prefers:
 - **Promises**
 - **Async/Await**
 
 These make asynchronous code much cleaner than nested callbacks.
 
+### Activity Time
+
+**Q1.** Name the two modern alternatives to callbacks that help avoid Callback Hell and briefly explain why they are better.
+
 ---
 
-### Quick Summary
+### 9. Quick Summary
 
 | Point              | Explanation                              |
 |--------------------|------------------------------------------|
@@ -107,186 +235,7 @@ These make asynchronous code much cleaner than nested callbacks.
 
 ---
 
-**Key Takeaway**  
+### Key Takeaway
+
 Callbacks are the **oldest** way to handle asynchronous code in JavaScript.  
 They are still useful, but for complex async logic we now prefer Promises or `async/await`.
-
-
-### 7.Practice Questions – Callbacks in JavaScript
-
----
-
-### Section A: Multiple Choice Questions
-
-**1.** What is a callback in JavaScript?
-- a) A function that calls itself
-- b) A function passed as an argument to another function
-- c) A function that always runs immediately
-- d) A built-in JavaScript method
-
-**2.** Which of the following is an example of a callback?
-- a) `console.log("Hello")`
-- b) `setTimeout(function() {}, 1000)`
-- c) `let x = 10`
-- d) `return true`
-
-**3.** What is the main problem with deeply nested callbacks?
-- a) They run faster
-- b) They cause Callback Hell
-- c) They are not allowed in JavaScript
-- d) They only work with promises
-
-**4.** In the following code, which function is the callback?
-
-```js
-function greet(name, callback) {
-  console.log("Hello " + name);
-  callback();
-}
-
-greet("Alex", sayBye);
-```
-
-- a) `greet`
-- b) `sayBye`
-- c) `console.log`
-- d) None
-
----
-
-### Section B: Predict the Output
-
-**5.** What will be the output of the following code?
-
-```js
-console.log("A");
-
-setTimeout(function() {
-  console.log("B");
-}, 0);
-
-console.log("C");
-```
-
-**6.** What will be the output?
-
-```js
-function first(callback) {
-  console.log("First");
-  callback();
-}
-
-function second() {
-  console.log("Second");
-}
-
-first(second);
-console.log("Third");
-```
-
-**7.** Predict the output:
-
-```js
-console.log("Start");
-
-setTimeout(() => {
-  console.log("Middle");
-}, 2000);
-
-console.log("End");
-```
-
----
-
-### Section C: Identify the Callback
-
-**8.** In the code below, identify the callback function:
-
-```js
-const numbers = [1, 2, 3];
-
-numbers.forEach(function(num) {
-  console.log(num * 2);
-});
-```
-
-**9.** Identify the callback in this code:
-
-```js
-button.addEventListener("click", function() {
-  console.log("Button clicked");
-});
-```
-
----
-
-### Section D: Write Code
-
-**10.** Write a function called `processUser` that accepts a name and a callback.  
-The function should print `"Processing user: <name>"` and then call the callback.
-
-**11.** Create a simple example using `setTimeout` where a callback prints `"Task completed"` after 3 seconds.
-
-**12.** Write a function `calculate` that takes two numbers and a callback.  
-The callback should decide whether to add or multiply the numbers.
-
-Example usage:
-```js
-calculate(5, 3, add);      // should print 8
-calculate(5, 3, multiply); // should print 15
-```
-
----
-
-### Section E: Conceptual Questions
-
-**13.** What is Callback Hell? Explain with a short example.
-
-**14.** Why do we need callbacks in JavaScript?
-
-**15.** What is the difference between a normal function and a callback function?
-
-**16.** Name three common places where callbacks are used in JavaScript.
-
-**17.** How can we avoid Callback Hell?
-
----
-
-### Section F: Fix the Code / Debug
-
-**18.** The following code has a problem. Fix it so that it works correctly.
-
-```js
-function greet(name, callback) {
-  console.log("Hello " + name);
-}
-
-greet("Alex", function() {
-  console.log("Welcome!");
-});
-```
-
-**19.** Rewrite the following nested callbacks in a cleaner way (you can just explain the approach or write improved structure):
-
-```js
-getUser(function(user) {
-  getPosts(user.id, function(posts) {
-    getComments(posts[0].id, function(comments) {
-      console.log(comments);
-    });
-  });
-});
-```
-
----
-
-### Bonus Challenge
-
-**20.** Create a small program that:
-1. Prints `"Starting process..."`
-2. Waits 2 seconds using `setTimeout`
-3. Then prints `"Process completed!"` using a callback
-
----
-
-
