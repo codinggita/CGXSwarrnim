@@ -1,6 +1,4 @@
-# JavaScript and Asynchronous Programming: Practice Questions
-
-Subject Code: CSEAI0260101 · 50 questions · 5 marks each
+# JavaScript and Asynchronous Programming: Practice Questions for Semester examination
 
 ## Introduction, variables and data types
 
