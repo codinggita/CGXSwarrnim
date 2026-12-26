@@ -35,11 +35,11 @@
 26. Print the pattern below.
 
     ```
-    *
-    **
-    ***
-    ****
-    *****
+    A
+    A B
+    A B C
+    A B C D
+    A B C D E
     ```
 27. Write a program to reverse the digits of a number using a while loop.
 28. Write a program to print the numbers from an array. Use break if an odd number is found. Test your code with different inputs.
