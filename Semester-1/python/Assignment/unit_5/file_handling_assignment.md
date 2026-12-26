@@ -1,4 +1,4 @@
-# Assignment -- Day 1: Python File Handling
+# Assignment -- Python File Handling
 
 **Topics:** Introduction to Files, File Paths, Opening and Closing
 Files, File Modes, Reading Files, and Basic File Processing
